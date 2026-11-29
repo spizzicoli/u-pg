@@ -174,7 +174,7 @@ export default function FeaturesPanel() {
     : []
 
   return (
-    <SectionCard title="Talenti e Capacità" large className="features-panel" defaultExpanded={false}>
+    <SectionCard title="Talenti e Capacità" className="features-panel" defaultExpanded={false}>
       <Box className="features-panel__columns">
         <Box className="features-panel__half">
           <FeatureGroup

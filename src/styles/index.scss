@@ -3,20 +3,116 @@
 // Palette: piano d'ombra (inchiostro), acciaio, oro, sangue rituale
 // =========================================================
 
-$ink: #0e1017;
-$ink-panel: #171a26;
-$ink-panel-alt: #1d2233;
-$ink-raised: #232a3f;
-$steel: #5c85ab;
-$steel-dim: #3a5170;
-$gold: #c9a227;
-$gold-bright: #e3bd52;
-$blood: #8c2a3a;
-$blood-bright: #c1465a;
-$parchment: #ece7da;
-$parchment-dim: #a9a898;
-$line: rgba(201, 162, 39, 0.18);
-$line-strong: rgba(201, 162, 39, 0.35);
+:root {
+  color-scheme: dark;
+  --color-ink: #0e1017;
+  --color-ink-panel: #171a26;
+  --color-ink-panel-alt: #1d2233;
+  --color-ink-raised: #232a3f;
+  --color-steel: #5c85ab;
+  --color-steel-dim: #3a5170;
+  --color-gold: #c9a227;
+  --color-gold-bright: #e3bd52;
+  --color-blood: #8c2a3a;
+  --color-blood-bright: #c1465a;
+  --color-parchment: #ece7da;
+  --color-parchment-dim: #a9a898;
+  --color-line: rgba(201, 162, 39, 0.18);
+  --color-line-strong: rgba(201, 162, 39, 0.35);
+  --color-atmosphere: #171b2b;
+  --color-deep: #08090d;
+}
+
+:root[data-palette='maree'] {
+  --color-ink: #10191c;
+  --color-ink-panel: #172529;
+  --color-ink-panel-alt: #20353a;
+  --color-ink-raised: #294148;
+  --color-steel: #67aaa0;
+  --color-steel-dim: #3c716d;
+  --color-gold: #c7ae70;
+  --color-gold-bright: #edd69a;
+  --color-blood: #864653;
+  --color-blood-bright: #d47a78;
+  --color-parchment: #e5eee9;
+  --color-parchment-dim: #a8beb8;
+  --color-line: rgba(103, 170, 160, 0.22);
+  --color-line-strong: rgba(103, 170, 160, 0.42);
+  --color-atmosphere: #1a292c;
+  --color-deep: #091113;
+}
+
+:root[data-palette='smeraldo'] {
+  --color-ink: #121a16;
+  --color-ink-panel: #1a251e;
+  --color-ink-panel-alt: #23342a;
+  --color-ink-raised: #2c4034;
+  --color-steel: #79a68a;
+  --color-steel-dim: #496b58;
+  --color-gold: #c9ab56;
+  --color-gold-bright: #e6ca73;
+  --color-blood: #8e3f36;
+  --color-blood-bright: #d06b56;
+  --color-parchment: #e8eadc;
+  --color-parchment-dim: #b0b7a3;
+  --color-line: rgba(140, 173, 104, 0.2);
+  --color-line-strong: rgba(140, 173, 104, 0.4);
+  --color-atmosphere: #1d2b20;
+  --color-deep: #09100c;
+}
+
+:root[data-palette='cremisi'] {
+  --color-ink: #1b1116;
+  --color-ink-panel: #26171e;
+  --color-ink-panel-alt: #37202b;
+  --color-ink-raised: #452936;
+  --color-steel: #a67e91;
+  --color-steel-dim: #70495b;
+  --color-gold: #d2a06b;
+  --color-gold-bright: #efc38a;
+  --color-blood: #9e354b;
+  --color-blood-bright: #e15d70;
+  --color-parchment: #f0e2df;
+  --color-parchment-dim: #c5aaa9;
+  --color-line: rgba(189, 100, 119, 0.22);
+  --color-line-strong: rgba(189, 100, 119, 0.42);
+  --color-atmosphere: #301923;
+  --color-deep: #10090d;
+}
+
+:root[data-palette='basalto'] {
+  --color-ink: #14171a;
+  --color-ink-panel: #1d2226;
+  --color-ink-panel-alt: #2a3237;
+  --color-ink-raised: #354047;
+  --color-steel: #829eab;
+  --color-steel-dim: #586e79;
+  --color-gold: #b99b6d;
+  --color-gold-bright: #dfc18d;
+  --color-blood: #80505a;
+  --color-blood-bright: #c87c7e;
+  --color-parchment: #e5e7e5;
+  --color-parchment-dim: #aeb8b7;
+  --color-line: rgba(142, 157, 168, 0.22);
+  --color-line-strong: rgba(142, 157, 168, 0.42);
+  --color-atmosphere: #232a2f;
+  --color-deep: #0b0e10;
+}
+
+$ink: var(--color-ink);
+$ink-panel: var(--color-ink-panel);
+$ink-panel-alt: var(--color-ink-panel-alt);
+$ink-raised: var(--color-ink-raised);
+$steel: var(--color-steel);
+$steel-dim: var(--color-steel-dim);
+$gold: var(--color-gold);
+$gold-bright: var(--color-gold-bright);
+$blood: var(--color-blood);
+$blood-bright: var(--color-blood-bright);
+$parchment: var(--color-parchment);
+$parchment-dim: var(--color-parchment-dim);
+$line: var(--color-line);
+$line-strong: var(--color-line-strong);
 
 $font-display: 'Cinzel', serif;
 $font-body: 'EB Garamond', Georgia, serif;
@@ -56,7 +152,7 @@ body {
   width: 100%;
   max-width: 100vw;
   overflow-x: hidden;
-  background: radial-gradient(ellipse at top, #171b2b 0%, $ink 55%, #08090d 100%);
+  background: radial-gradient(ellipse at top, var(--color-atmosphere) 0%, $ink 55%, var(--color-deep) 100%);
   background-attachment: fixed;
   color: $parchment;
   font-family: $font-body;
@@ -1773,6 +1869,57 @@ body {
   }
 }
 
+.palette-selector {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 8px 4px 18px;
+  border-top: 1px solid $line;
+
+  &__heading {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  &__label {
+    color: $parchment-dim !important;
+    font-size: 0.72rem !important;
+    text-transform: uppercase;
+  }
+
+  &__current {
+    color: $parchment !important;
+    font-size: 0.88rem !important;
+  }
+
+  &__options {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  &__swatch {
+    width: 25px;
+    height: 25px;
+    padding: 0 !important;
+    color: $ink !important;
+    background: var(--swatch-color) !important;
+    border: 2px solid transparent !important;
+
+    &:hover {
+      background: var(--swatch-color) !important;
+      filter: brightness(1.15);
+    }
+
+    &.is-selected {
+      border-color: $parchment !important;
+      box-shadow: 0 0 0 2px $ink, 0 0 0 3px $gold-bright;
+    }
+  }
+}
+
 // -----------------------------------------------------------
 // RESPONSIVE FINE-TUNING
 // -----------------------------------------------------------
@@ -1780,6 +1927,22 @@ body {
   .sheet-grid-container {
     padding-left: 12px !important;
     padding-right: 12px !important;
+  }
+
+  .palette-selector {
+    justify-content: space-between;
+    gap: 8px;
+    padding-right: 2px;
+    padding-left: 2px;
+
+    &__options {
+      gap: 5px;
+    }
+
+    &__swatch {
+      width: 23px;
+      height: 23px;
+    }
   }
 
   .quick-section-nav {

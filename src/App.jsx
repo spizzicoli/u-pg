@@ -38,6 +38,7 @@ import Equipment from './components/Equipment'
 import Background from './components/Background'
 import Notes from './components/Notes'
 import SectionCard from './components/SectionCard'
+import PaletteSelector from './components/PaletteSelector'
 
 function CenteredMessage({ children }) {
   return (
@@ -224,6 +225,7 @@ function CharacterSheet() {
             Le modifiche vengono salvate automaticamente su Supabase.
           </span>
         </Box>
+        <PaletteSelector />
       </Container>
 
       <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)}>
