@@ -10,8 +10,12 @@ import UsageTracker from './UsageTracker'
 import SectionCard from './SectionCard'
 import { isPassiveFeature } from '../utils/features'
 
-function FeatureItem({ item, onUpdate, onRemove }) {
+function FeatureItem({ item, onUpdate, onRemove, embeddedManeuvers = [] }) {
   const hasTracker = Number(item.usiMax) > 0
+  const isSuperiorityFeature = item.nome.toLowerCase().includes('dadi superiorità')
+  const description = isSuperiorityFeature
+    ? item.descrizione.replace(/manovre conosciute:[^.]*\.\s*/i, '')
+    : item.descrizione
 
   return (
     <Box className="feature-row">
@@ -30,13 +34,45 @@ function FeatureItem({ item, onUpdate, onRemove }) {
 
       <Box className="feature-row__desc" component="div">
         <EditableField
-          value={item.descrizione}
+          value={description}
           onChange={(v) => onUpdate({ ...item, descrizione: v })}
           multiline
           fullWidth
           placeholder="Aggiungi una descrizione…"
         />
       </Box>
+
+      {embeddedManeuvers.length > 0 && (
+        <Box className="feature-row__maneuvers">
+          {embeddedManeuvers.map((maneuver) => (
+            <Box className="feature-row__maneuver" key={maneuver.item.id}>
+              <Box className="feature-row__maneuver-name">
+                <EditableField
+                  value={maneuver.item.nome}
+                  onChange={(nome) => maneuver.onUpdate({ ...maneuver.item, nome })}
+                  fullWidth
+                />
+                <IconButton
+                  size="small"
+                  onClick={maneuver.onRemove}
+                  aria-label={`Rimuovi ${maneuver.item.nome}`}
+                  className="feature-row__remove"
+                >
+                  <DeleteOutlineIcon fontSize="small" />
+                </IconButton>
+              </Box>
+              <Box className="feature-row__desc" component="div">
+                <EditableField
+                  value={maneuver.item.descrizione}
+                  onChange={(descrizione) => maneuver.onUpdate({ ...maneuver.item, descrizione })}
+                  multiline
+                  fullWidth
+                />
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      )}
 
       <Box className="feature-row__usage">
         <span className="feature-row__usage-label">
@@ -63,8 +99,7 @@ function FeatureItem({ item, onUpdate, onRemove }) {
   )
 }
 
-function FeatureGroup({ title, path }) {
-  const [items, setItems] = useField(path)
+function FeatureGroup({ title, items, setItems, embeddedManeuversFor = () => [] }) {
 
   const updateItem = (index, next) => {
     const copy = items.slice()
@@ -83,13 +118,14 @@ function FeatureGroup({ title, path }) {
       <Typography className="features-col__title">{title}</Typography>
       {items
         .map((item, index) => ({ item, index }))
-        .filter(({ item }) => !isPassiveFeature(item))
+        .filter(({ item }) => !isPassiveFeature(item) && !isManeuver(item))
         .map(({ item, index }) => (
         <FeatureItem
           key={item.id}
           item={item}
           onUpdate={(next) => updateItem(index, next)}
           onRemove={() => removeItem(index)}
+          embeddedManeuvers={embeddedManeuversFor(item)}
         />
         ))}
       <Button
@@ -104,25 +140,69 @@ function FeatureGroup({ title, path }) {
   )
 }
 
+const maneuverNames = new Set([
+  'attacco preciso',
+  'attacco sbilanciante',
+  'attacco disarmante',
+  'attacco minaccioso'
+])
+
+function isManeuver(item) {
+  return maneuverNames.has(String(item.nome || '').trim().toLocaleLowerCase('it'))
+}
+
 export default function FeaturesPanel() {
   const { cdManovre } = useDerived()
+  const [featureGroups, setFeatureGroups] = useField(['featureGroups'])
+
+  const updateGroup = (group, items) => setFeatureGroups({ ...featureGroups, [group]: items })
+  const maneuverEntries = (featureGroups.talenti || [])
+    .map((item, index) => ({ item, index }))
+    .filter(({ item }) => isManeuver(item))
+  const maneuversFor = (item) => item.nome.toLowerCase().includes('dadi superiorità')
+    ? maneuverEntries.map(({ item: maneuver, index }) => ({
+      item: maneuver,
+      onUpdate: (next) => updateGroup(
+        'talenti',
+        featureGroups.talenti.map((entry, entryIndex) => entryIndex === index ? next : entry)
+      ),
+      onRemove: () => updateGroup(
+        'talenti',
+        featureGroups.talenti.filter((_, entryIndex) => entryIndex !== index)
+      )
+    }))
+    : []
 
   return (
     <SectionCard title="Talenti e Capacità" large className="features-panel" defaultExpanded={false}>
       <Box className="features-panel__columns">
         <Box className="features-panel__half">
-          <FeatureGroup title="Talenti" path={['featureGroups', 'talenti']} />
+          <FeatureGroup
+            title="Talenti"
+            items={featureGroups.talenti || []}
+            setItems={(items) => updateGroup('talenti', items)}
+          />
           <Divider className="features-divider" />
           <FeatureGroup
             title={`Guerriero 8 · Maestro di Battaglia — CD Manovre ${cdManovre}`}
-            path={['featureGroups', 'guerriero']}
+            items={featureGroups.guerriero || []}
+            setItems={(items) => updateGroup('guerriero', items)}
+            embeddedManeuversFor={maneuversFor}
           />
         </Box>
 
         <Box className="features-panel__half">
-          <FeatureGroup title="Stregone 3 · Ombra" path={['featureGroups', 'stregone']} />
+          <FeatureGroup
+            title="Stregone 3 · Ombra"
+            items={featureGroups.stregone || []}
+            setItems={(items) => updateGroup('stregone', items)}
+          />
           <Divider className="features-divider" />
-          <FeatureGroup title="Razziali · Shadar-Kai" path={['featureGroups', 'razziali']} />
+          <FeatureGroup
+            title="Razziali · Shadar-Kai"
+            items={featureGroups.razziali || []}
+            setItems={(items) => updateGroup('razziali', items)}
+          />
         </Box>
       </Box>
     </SectionCard>

@@ -342,6 +342,7 @@ body {
 
   .char-header__inner {
     display: flex;
+    align-items: stretch;
     width: 100%;
     max-width: none;
     margin: 0;
@@ -350,8 +351,8 @@ body {
   .char-header__portrait-frame {
     flex: 1 1 auto;
     width: 100%;
-    height: auto;
-    min-height: 320px;
+    height: 100%;
+    min-height: 0;
     aspect-ratio: auto;
   }
 
@@ -975,6 +976,9 @@ body {
 }
 
 .hit-dice {
+  width: max-content;
+  max-width: 100%;
+
   &__title {
     font-size: 0.75rem;
     text-transform: uppercase;
@@ -986,9 +990,11 @@ body {
   &__row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-start;
+    gap: 12px;
     padding: 4px 0;
+    width: max-content;
+    max-width: 100%;
   }
 
   &__label {
@@ -1003,11 +1009,15 @@ body {
 .attacks-panel__list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
+  grid-auto-rows: 1fr;
   gap: 8px;
 }
 
 .attack-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   border: 1px solid $line;
   border-left: 3px solid $blood;
   border-radius: 6px;
@@ -1112,9 +1122,12 @@ body {
 
   &__tags {
     margin-bottom: 4px;
+    margin-top: auto;
     .editable-field {
       font-size: 0.78rem;
       color: $parchment-dim;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
     }
   }
 
