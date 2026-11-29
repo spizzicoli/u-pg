@@ -188,14 +188,16 @@ export default function SpellsPanel() {
               )}
             </Box>
 
-            {spellsAtLevel.map((s) => (
-              <SpellCard
-                key={s.id}
-                spell={s}
-                onUpdate={(next) => updateSpell(s.id, next)}
-                onRemove={() => removeSpell(s.id)}
-              />
-            ))}
+            <Box className="spells-group__cards">
+              {spellsAtLevel.map((s) => (
+                <SpellCard
+                  key={s.id}
+                  spell={s}
+                  onUpdate={(next) => updateSpell(s.id, next)}
+                  onRemove={() => removeSpell(s.id)}
+                />
+              ))}
+            </Box>
           </Box>
         )
       })}

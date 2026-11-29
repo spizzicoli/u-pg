@@ -1512,21 +1512,24 @@ body {
 }
 
 .spells-group {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-  align-items: stretch;
-  grid-auto-rows: 1fr;
-  gap: 7px;
+  display: block;
   margin-bottom: 10px;
 
   &__head {
-    grid-column: 1 / -1;
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 2px;
     padding-bottom: 4px;
     border-bottom: 1px solid $line;
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+    gap: 7px;
   }
 
   &__title {
