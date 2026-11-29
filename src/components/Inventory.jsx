@@ -8,7 +8,7 @@ import { newId } from '../utils/dnd'
 import EditableField from './EditableField'
 import SectionCard from './SectionCard'
 
-export default function Inventory() {
+export default function Inventory({ embedded = false }) {
   const c = useCharacter()
   const dispatch = useCharacterDispatch()
   const { carryCurrent, carryMax, liftMax } = useDerived()
@@ -40,7 +40,7 @@ export default function Inventory() {
   }
 
   return (
-    <SectionCard title="Inventario" className="inventory-panel" defaultExpanded={false}>
+    <SectionCard title="Inventario" className="inventory-panel" defaultExpanded={false} embedded={embedded}>
       <Box className="inventory-panel__capacity">
         <Box className="inventory-panel__capacity-text">
           <span className={overweight ? 'is-over' : ''}>
@@ -68,42 +68,44 @@ export default function Inventory() {
           <span>Tot.</span>
           <span />
         </Box>
-        {c.inventory.map((item) => (
-          <Box key={item.id} className="inventory-item">
-            <Box className="inventory-list__row">
-              <EditableField
-                value={item.nome}
-                onChange={(v) => updateItem(item.id, 'nome', v)}
-                fullWidth
-              />
-              <EditableField
-                value={item.peso}
-                onChange={(v) => updateItem(item.id, 'peso', Number(v) || 0)}
-                type="number"
-              />
-              <EditableField
-                value={item.quantita}
-                onChange={(v) => updateItem(item.id, 'quantita', Number(v) || 0)}
-                type="number"
-              />
-              <span className="inventory-list__total">
-                {((Number(item.peso) || 0) * (Number(item.quantita) || 0)).toFixed(2)}
-              </span>
-              <IconButton size="small" onClick={() => removeItem(item.id)} aria-label="Rimuovi oggetto">
-                <DeleteOutlineIcon fontSize="small" />
-              </IconButton>
+        <Box className="inventory-list__items">
+          {c.inventory.map((item) => (
+            <Box key={item.id} className="inventory-item">
+              <Box className="inventory-list__row">
+                <EditableField
+                  value={item.nome}
+                  onChange={(v) => updateItem(item.id, 'nome', v)}
+                  fullWidth
+                />
+                <EditableField
+                  value={item.peso}
+                  onChange={(v) => updateItem(item.id, 'peso', Number(v) || 0)}
+                  type="number"
+                />
+                <EditableField
+                  value={item.quantita}
+                  onChange={(v) => updateItem(item.id, 'quantita', Number(v) || 0)}
+                  type="number"
+                />
+                <span className="inventory-list__total">
+                  {((Number(item.peso) || 0) * (Number(item.quantita) || 0)).toFixed(2)}
+                </span>
+                <IconButton size="small" onClick={() => removeItem(item.id)} aria-label="Rimuovi oggetto">
+                  <DeleteOutlineIcon fontSize="small" />
+                </IconButton>
+              </Box>
+              <Box className="inventory-item__desc">
+                <EditableField
+                  value={item.descrizione || ''}
+                  onChange={(v) => updateItem(item.id, 'descrizione', v)}
+                  multiline
+                  fullWidth
+                  placeholder="Aggiungi una descrizione…"
+                />
+              </Box>
             </Box>
-            <Box className="inventory-item__desc">
-              <EditableField
-                value={item.descrizione || ''}
-                onChange={(v) => updateItem(item.id, 'descrizione', v)}
-                multiline
-                fullWidth
-                placeholder="Aggiungi una descrizione…"
-              />
-            </Box>
-          </Box>
-        ))}
+          ))}
+        </Box>
 
         <Box className="inventory-list__row inventory-list__row--new">
           <TextField

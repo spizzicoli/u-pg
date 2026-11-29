@@ -5,7 +5,7 @@ import useDerived from '../hooks/useDerived'
 import { abilityShort, fmtMod } from '../utils/dnd'
 import SectionCard from './SectionCard'
 
-export default function SkillsPanel() {
+export default function SkillsPanel({ embedded = false }) {
   const c = useCharacter()
   const dispatch = useCharacterDispatch()
   const { skills } = useDerived()
@@ -18,7 +18,7 @@ export default function SkillsPanel() {
     })
 
   return (
-    <SectionCard title="Abilità" large className="skills-panel">
+    <SectionCard title="Abilità" large className="skills-panel" embedded={embedded}>
       <Box className="skills-panel__list">
         {skills.map((s, i) => (
           <Box key={s.id} className={`skills-panel__row ${s.competenza ? 'is-proficient' : ''}`}>

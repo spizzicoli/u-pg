@@ -17,7 +17,7 @@ const abilities = [
   ['car', 'Carisma']
 ]
 
-export default function Equipment() {
+export default function Equipment({ embedded = false }) {
   const { equipmentStorageReady = true } = useCharacter()
   const [equipment, setEquipment] = useField(['equipment'])
   const [newName, setNewName] = useState('')
@@ -46,7 +46,7 @@ export default function Equipment() {
   }
 
   return (
-    <SectionCard title="Equipaggiamento" className="equipment-panel" defaultExpanded={false}>
+    <SectionCard title="Equipaggiamento" className="equipment-panel" defaultExpanded={false} embedded={embedded}>
       {!equipmentStorageReady && (
         <Alert severity="warning" className="equipment-panel__migration-notice">
           Per salvare l’equipaggiamento su tutti i dispositivi, esegui il file

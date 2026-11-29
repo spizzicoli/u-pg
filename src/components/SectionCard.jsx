@@ -9,11 +9,27 @@ export default function SectionCard({
   className = '',
   large = false,
   defaultExpanded = true,
+  embedded = false,
   children,
   action
 }) {
   const [expanded, setExpanded] = useState(defaultExpanded)
   const contentId = `section-card-${useId()}`
+
+  if (embedded) {
+    return (
+      <Box id={id} component="section" className={`section-subpanel ${className}`}>
+        <Box className="section-subpanel__header">
+          {icon && <span className="section-card__icon">{icon}</span>}
+          <Typography variant="h6" component="h2" className="section-subpanel__title">
+            {title}
+          </Typography>
+          {action}
+        </Box>
+        <Box className="section-subpanel__body">{children}</Box>
+      </Box>
+    )
+  }
 
   return (
     <Paper

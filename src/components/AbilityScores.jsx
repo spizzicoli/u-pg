@@ -6,7 +6,7 @@ import { abilityLabels, abilityShort, fmtMod } from '../utils/dnd'
 import EditableField from './EditableField'
 import SectionCard from './SectionCard'
 
-export default function AbilityScores() {
+export default function AbilityScores({ embedded = false }) {
   const c = useCharacter()
   const dispatch = useCharacterDispatch()
   const { mods, abilityScores, equipmentAbilityBonuses } = useDerived()
@@ -14,7 +14,7 @@ export default function AbilityScores() {
   const setScore = (ab, v) => dispatch({ type: 'SET_PATH', path: ['abilities', ab], value: v })
 
   return (
-    <SectionCard title="Caratteristiche" className="ability-scores">
+    <SectionCard title="Caratteristiche" className="ability-scores" embedded={embedded}>
       <Box className="ability-scores__grid">
         {Object.keys(abilityLabels).map((ab) => (
           <Box key={ab} className="ability-card">

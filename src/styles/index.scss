@@ -428,82 +428,88 @@ body {
   }
 }
 
-// -----------------------------------------------------------
-// GRID LAYOUT
-// -----------------------------------------------------------
+.section-subpanel {
+  min-width: 0;
+
+  &__header {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-bottom: 7px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid $line;
+  }
+
+  &__title {
+    margin: 0 !important;
+    color: $steel !important;
+    font-family: $font-display !important;
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+    text-transform: uppercase;
+  }
+
+  &__body {
+    min-width: 0;
+  }
+}
+
+// Ordered full-width sections keep the reading flow independent of panel height.
 .sheet-grid-container {
-  display: grid;
-  grid-auto-flow: row dense;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: 10px;
+  display: block;
   padding-top: 14px;
   padding-bottom: 18px;
   width: 100%;
   max-width: min(1536px, 100vw) !important;
 }
 
-.sheet-grid {
-  display: contents;
+.sheet-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
 
-  &--bottom {
-    display: contents;
-  }
-
-  &__col {
-    display: contents;
-  }
-
-  &__pair {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: stretch;
-    gap: 8px;
+  > *,
+  > * > .section-card {
     min-width: 0;
-
-    > * {
-      display: flex;
-      min-width: 0;
-    }
-
-    > .section-card {
-      display: block;
-    }
-
-    .section-card {
-      flex: 1;
-    }
   }
 }
 
-@media (min-width: 600px) {
-  .sheet-grid-container {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .sheet-grid__pair {
-    grid-column: span 2;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.character-group__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 16px;
 }
 
-@media (min-width: 800px) {
-  .sheet-grid-container {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  #capacita:has(.section-card__toggle[aria-expanded='true']),
-  #incantesimi:has(.section-card__toggle[aria-expanded='true']),
-  #inventario:has(.section-card__toggle[aria-expanded='true']),
-  #background:has(.section-card__toggle[aria-expanded='true']),
-  #note:has(.section-card__toggle[aria-expanded='true']) {
-    grid-column: span 2;
-  }
+.gear-group,
+.story-group,
+.character-group {
+  width: 100%;
 }
 
-@media (min-width: 1200px) {
-  .sheet-grid-container {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+.gear-group__grid,
+.story-group__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.gear-group__grid {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+}
+
+@media (max-width: 899px) {
+  .character-group__grid,
+  .gear-group__grid,
+  .story-group__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .inventory-list__items {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1271,8 +1277,8 @@ body {
 .spells-panel {
   &__header {
     display: flex;
-    gap: 14px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 8px;
   }
 
   &__stat {
@@ -1281,12 +1287,12 @@ body {
     background: $ink-raised;
     border: 1px solid $line;
     border-radius: 8px;
-    padding: 8px 4px;
+    padding: 5px 4px;
 
     &-value {
       display: block;
       font-family: $font-display;
-      font-size: 1.4rem;
+      font-size: 1.12rem;
       color: $blood-bright;
     }
 
@@ -1307,13 +1313,18 @@ body {
 }
 
 .spells-group {
-  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  align-items: start;
+  gap: 7px;
+  margin-bottom: 10px;
 
   &__head {
+    grid-column: 1 / -1;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
+    margin-bottom: 2px;
     padding-bottom: 4px;
     border-bottom: 1px solid $line;
   }
@@ -1354,8 +1365,8 @@ body {
   border: 1px solid $line;
   border-left: 3px solid $steel;
   border-radius: 6px;
-  padding: 9px 10px 10px;
-  margin-bottom: 10px;
+  padding: 7px 8px 8px;
+  margin: 0;
   background: $ink-raised;
 
   &__head {
@@ -1403,8 +1414,8 @@ body {
   &__grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px 14px;
-    margin-bottom: 8px;
+    gap: 4px 10px;
+    margin-bottom: 5px;
 
     @media (min-width: 420px) and (max-width: 899px) {
       grid-template-columns: 1fr 1fr;
@@ -1483,7 +1494,7 @@ body {
 }
 
 .inventory-list {
-  margin-top: 16px;
+  margin-top: 8px;
 
   &__row {
     display: grid;
@@ -1513,6 +1524,12 @@ body {
   &__total {
     color: $steel;
     font-weight: 600;
+  }
+
+  &__items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 12px;
   }
 }
 
@@ -1554,8 +1571,8 @@ body {
 
 .traits-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
 }
 
 .traits-grid__item {
@@ -1642,6 +1659,10 @@ body {
   .inventory-list__row {
     grid-template-columns: minmax(0, 1fr) 48px 42px 48px auto;
     font-size: 0.8rem;
+  }
+
+  .inventory-list__items {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .spell-card__head {

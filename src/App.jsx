@@ -21,10 +21,8 @@ import ShieldIcon from '@mui/icons-material/Shield'
 import SportsMartialArtsIcon from '@mui/icons-material/SportsMartialArts'
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import MenuBookIcon from '@mui/icons-material/MenuBook'
-import BackpackIcon from '@mui/icons-material/Backpack'
 import CheckroomIcon from '@mui/icons-material/Checkroom'
 import HistoryEduIcon from '@mui/icons-material/HistoryEdu'
-import NotesIcon from '@mui/icons-material/Notes'
 import { useCharacterSync } from './context/CharacterContext'
 
 import Header from './components/Header'
@@ -39,6 +37,7 @@ import Inventory from './components/Inventory'
 import Equipment from './components/Equipment'
 import Background from './components/Background'
 import Notes from './components/Notes'
+import SectionCard from './components/SectionCard'
 
 function CenteredMessage({ children }) {
   return (
@@ -127,15 +126,13 @@ function SyncIndicator() {
 }
 
 const quickSections = [
-  { id: 'abilita', label: 'Abilità', icon: <PsychologyIcon /> },
-  { id: 'difese', label: 'Difese', icon: <ShieldIcon /> },
   { id: 'combattimento', label: 'Combattimento', icon: <SportsMartialArtsIcon /> },
+  { id: 'personaggio', label: 'Personaggio', icon: <PsychologyIcon /> },
+  { id: 'attacchi', label: 'Attacchi', icon: <ShieldIcon /> },
   { id: 'capacita', label: 'Capacità', icon: <AutoAwesomeIcon /> },
   { id: 'incantesimi', label: 'Incantesimi', icon: <MenuBookIcon /> },
-  { id: 'inventario', label: 'Inventario', icon: <BackpackIcon /> },
-  { id: 'equipaggiamento', label: 'Equipaggiamento', icon: <CheckroomIcon /> },
-  { id: 'background', label: 'Background', icon: <HistoryEduIcon /> },
-  { id: 'note', label: 'Note', icon: <NotesIcon /> }
+  { id: 'equipaggiamento', label: 'Equip. e zaino', icon: <CheckroomIcon /> },
+  { id: 'background', label: 'Background e note', icon: <HistoryEduIcon /> }
 ]
 
 function QuickSectionNav() {
@@ -174,33 +171,40 @@ function CharacterSheet() {
       <QuickSectionNav />
 
       <Container maxWidth="xl" className="sheet-grid-container">
-        <Box className="sheet-grid">
-          <Box className="sheet-grid__col sheet-grid__col--left">
-            <Box className="sheet-grid__pair">
-              <CombatStats id="combattimento" />
-              <Attacks />
-            </Box>
-            <Box id="equipaggiamento"><Equipment /></Box>
-            <Box className="sheet-grid__pair">
-              <Box id="caratteristiche"><AbilityScores /></Box>
-              <Box id="difese"><SavingThrows /></Box>
-            </Box>
+        <Box className="sheet-layout">
+          <CombatStats id="combattimento" />
+
+          <Box id="personaggio">
+            <SectionCard title="Caratteristiche, abilità e tiri salvezza" className="character-group">
+              <Box className="character-group__grid">
+                <AbilityScores embedded />
+                <SkillsPanel embedded />
+                <SavingThrows embedded />
+              </Box>
+            </SectionCard>
           </Box>
 
-          <Box className="sheet-grid__col sheet-grid__col--center">
-            <Box id="abilita"><SkillsPanel /></Box>
+          <Box id="attacchi"><Attacks /></Box>
+          <Box id="capacita"><FeaturesPanel /></Box>
+          <Box id="incantesimi"><SpellsPanel /></Box>
+
+          <Box id="equipaggiamento">
+            <SectionCard title="Equipaggiamento e inventario" className="gear-group" defaultExpanded={false}>
+              <Box className="gear-group__grid">
+                <Equipment embedded />
+                <Inventory embedded />
+              </Box>
+            </SectionCard>
           </Box>
 
-          <Box className="sheet-grid__col sheet-grid__col--right">
-            <Box id="capacita"><FeaturesPanel /></Box>
-            <Box id="incantesimi"><SpellsPanel /></Box>
+          <Box id="background">
+            <SectionCard title="Background e note" className="story-group" defaultExpanded={false}>
+              <Box className="story-group__grid">
+                <Background embedded />
+                <Notes embedded />
+              </Box>
+            </SectionCard>
           </Box>
-        </Box>
-
-        <Box className="sheet-grid sheet-grid--bottom">
-          <Box id="inventario"><Inventory /></Box>
-          <Box id="background"><Background /></Box>
-          <Box id="note"><Notes /></Box>
         </Box>
 
         <Box className="sheet-footer">

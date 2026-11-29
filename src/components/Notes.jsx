@@ -6,7 +6,7 @@ import { useField } from '../context/CharacterContext'
 import EditableField from './EditableField'
 import SectionCard from './SectionCard'
 
-export default function Notes() {
+export default function Notes({ embedded = false }) {
   const [note, setNote] = useField(['note'])
 
   const updateNote = (i, v) => {
@@ -17,7 +17,7 @@ export default function Notes() {
   const addNote = () => setNote([...note, 'Nuova nota…'])
 
   return (
-    <SectionCard title="Note del Giocatore" className="notes-panel" defaultExpanded={false}>
+    <SectionCard title="Note del Giocatore" className="notes-panel" defaultExpanded={false} embedded={embedded}>
       <Box className="notes-list">
         {note.map((n, i) => (
           <Box key={i} className="notes-list__row">

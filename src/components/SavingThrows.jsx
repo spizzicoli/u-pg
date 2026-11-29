@@ -5,7 +5,7 @@ import useDerived from '../hooks/useDerived'
 import { abilityLabels, fmtMod } from '../utils/dnd'
 import SectionCard from './SectionCard'
 
-export default function SavingThrows() {
+export default function SavingThrows({ embedded = false }) {
   const c = useCharacter()
   const dispatch = useCharacterDispatch()
   const { savingThrows, passivePercezione, passiveIndagare, passiveIntuizione, prof } = useDerived()
@@ -14,7 +14,7 @@ export default function SavingThrows() {
     dispatch({ type: 'SET_PATH', path: ['savingThrows', ab], value: !c.savingThrows[ab] })
 
   return (
-    <SectionCard title="Tiri Salvezza" className="saves-panel">
+    <SectionCard title="Tiri Salvezza" className="saves-panel" embedded={embedded}>
       <Box className="saves-panel__prof">
         Bonus di Competenza <strong>{fmtMod(prof)}</strong>
       </Box>

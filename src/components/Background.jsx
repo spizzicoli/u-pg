@@ -6,7 +6,7 @@ import EditableField from './EditableField'
 import SectionCard from './SectionCard'
 import { isPassiveFeature } from '../utils/features'
 
-export default function Background() {
+export default function Background({ embedded = false }) {
   const [nomeBg, setNomeBg] = useField(['background', 'nome'])
   const [testo, setTesto] = useField(['background', 'testo'])
   const [personalita, setPersonalita] = useField(['background', 'personalita'])
@@ -38,7 +38,7 @@ export default function Background() {
   }
 
   return (
-    <SectionCard title="Background" className="background-panel" defaultExpanded={false}>
+    <SectionCard title="Background" className="background-panel" defaultExpanded={false} embedded={embedded}>
       <Box className="background-panel__name">
         <EditableField value={nomeBg} onChange={setNomeBg} minWidth={160} />
       </Box>
