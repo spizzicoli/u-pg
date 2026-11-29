@@ -8,15 +8,18 @@ import {
   Dialog,
   DialogTitle,
   DialogContent,
-  Tooltip
+  Tooltip,
+  Switch
 } from '@mui/material'
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
 import CloseIcon from '@mui/icons-material/Close'
 import { useField } from '../context/CharacterContext'
+import { usePalette } from '../context/PaletteContext'
 import EditableField from './EditableField'
 
 export default function Header() {
   const [infoOpen, setInfoOpen] = useState(false)
+  const { avatarEnabled, setAvatarEnabled } = usePalette()
   const [nome, setNome] = useField(['info', 'nome'])
   const [razza, setRazza] = useField(['info', 'razza'])
   const [classi, setClassi] = useField(['info', 'classi'])
@@ -113,6 +116,17 @@ export default function Header() {
                 />
               }
               label="Ispirazione Eroica"
+            />
+            <FormControlLabel
+              className="char-info-grid__avatar-toggle"
+              control={
+                <Switch
+                  checked={avatarEnabled}
+                  onChange={(event) => setAvatarEnabled(event.target.checked)}
+                  color="secondary"
+                />
+              }
+              label="Avatar animato"
             />
           </Box>
         </DialogContent>

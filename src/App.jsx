@@ -39,6 +39,7 @@ import Background from './components/Background'
 import Notes from './components/Notes'
 import SectionCard from './components/SectionCard'
 import PaletteSelector from './components/PaletteSelector'
+import CharacterAvatarOverlay from './components/CharacterAvatarOverlay'
 
 function CenteredMessage({ children }) {
   return (
@@ -169,6 +170,7 @@ function CharacterSheet() {
   return (
     <Box className="sheet-app">
       <QuickSectionNav />
+      <CharacterAvatarOverlay />
 
       <Container maxWidth="xl" className="sheet-grid-container">
         <Box className="sheet-layout">

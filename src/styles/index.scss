@@ -379,6 +379,18 @@ body {
   &__item--wide {
     grid-column: 1 / -1;
   }
+
+  &__avatar-toggle {
+    grid-column: 1 / -1;
+    margin: 0 !important;
+    padding-top: 8px;
+    border-top: 1px solid $line;
+
+    .MuiFormControlLabel-label {
+      color: $parchment;
+      font-size: 0.9rem;
+    }
+  }
 }
 
 @media (max-width: 599px) {
@@ -469,6 +481,242 @@ body {
     color: $gold-bright !important;
     background: rgba(14, 16, 23, 0.8) !important;
     border: 1px solid $line-strong !important;
+  }
+}
+
+.character-avatar {
+  position: fixed;
+  right: 18px;
+  bottom: calc(70px + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: end;
+  gap: 9px;
+  width: min(292px, calc(100vw - 24px));
+  padding: 8px 10px 8px 8px;
+  overflow: hidden;
+  border: 1px solid $line-strong;
+  border-radius: 8px;
+  background: linear-gradient(145deg, $ink-panel-alt, $ink-panel 72%);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+  animation: avatar-enter 0.34s ease-out both;
+
+  &__portrait-wrap {
+    position: relative;
+    width: 92px;
+    height: 118px;
+    overflow: hidden;
+    border: 1px solid $line-strong;
+    border-radius: 5px;
+    background: $ink-raised;
+  }
+
+  &__portrait {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 24%;
+  }
+
+  &__action-icon {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    display: grid;
+    width: 25px;
+    height: 25px;
+    place-items: center;
+    color: $gold-bright;
+    border: 1px solid $line-strong;
+    border-radius: 50%;
+    background: rgba(14, 16, 23, 0.84);
+  }
+
+  &__close {
+    position: absolute !important;
+    top: 3px;
+    right: 3px;
+    z-index: 2;
+    width: 27px;
+    height: 27px;
+    color: $parchment-dim !important;
+    background: rgba(14, 16, 23, 0.72) !important;
+  }
+
+  &__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    padding: 5px 16px 3px 0;
+  }
+
+  &__action {
+    color: $gold-bright !important;
+    font-family: $font-display !important;
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+  }
+
+  &__phrase {
+    color: $parchment !important;
+    font-size: 0.82rem !important;
+    line-height: 1.2 !important;
+  }
+
+  &__gear {
+    color: $parchment-dim !important;
+    font-size: 0.65rem !important;
+    line-height: 1.15 !important;
+    overflow-wrap: anywhere;
+  }
+
+  &--meditate .character-avatar__portrait {
+    animation: avatar-breathe 2.6s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+
+  &--polish .character-avatar__portrait {
+    animation: avatar-polish 1.6s ease-in-out infinite;
+  }
+
+  &--bow .character-avatar__portrait {
+    animation: avatar-bow 2.2s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+
+  &--shamisen .character-avatar__portrait {
+    animation: avatar-shamisen 1.7s ease-in-out infinite;
+  }
+
+  &__katana {
+    position: absolute;
+    top: 53%;
+    left: -18%;
+    width: 136%;
+    height: 3px;
+    border: 1px solid rgba(236, 231, 218, 0.8);
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, $steel, $parchment, $gold-bright, transparent);
+    box-shadow: 0 0 10px rgba(227, 189, 82, 0.75);
+    transform: rotate(-32deg);
+    animation: avatar-blade 1.6s ease-in-out infinite;
+  }
+
+  &__shamisen {
+    position: absolute;
+    right: 11px;
+    bottom: 8px;
+    width: 18px;
+    height: 52px;
+    border-radius: 3px 3px 7px 7px;
+    background: linear-gradient(90deg, #21120f, #75422c 45%, #291713);
+    box-shadow: 0 0 7px rgba(0, 0, 0, 0.65);
+    transform: rotate(28deg);
+    animation: avatar-music 0.7s ease-in-out infinite alternate;
+
+    &::before {
+      position: absolute;
+      top: -25px;
+      left: 7px;
+      width: 4px;
+      height: 31px;
+      content: '';
+      border-radius: 2px;
+      background: linear-gradient(90deg, #291713, #9b6845, #291713);
+    }
+
+    &::after {
+      position: absolute;
+      right: -5px;
+      bottom: 4px;
+      left: -5px;
+      height: 29px;
+      content: '';
+      border: 2px solid #9b6845;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, #c9a477 0 12%, #603825 16% 65%, #241612 70%);
+    }
+
+    span {
+      position: absolute;
+      z-index: 1;
+      top: -21px;
+      bottom: 7px;
+      left: 7px;
+      width: 1px;
+      background: rgba(239, 195, 138, 0.8);
+    }
+
+    span:nth-child(2) { left: 10px; }
+    span:nth-child(3) { left: 13px; }
+  }
+}
+
+@keyframes avatar-enter {
+  from { opacity: 0; transform: translate(12px, 8px) scale(0.96); }
+  to { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes avatar-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes avatar-polish {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-3px); }
+}
+
+@keyframes avatar-bow {
+  0%, 35%, 100% { transform: rotate(0); }
+  58%, 78% { transform: rotate(7deg) translateY(3px); }
+}
+
+@keyframes avatar-shamisen {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes avatar-blade {
+  0%, 100% { opacity: 0.3; transform: translateX(-8px) rotate(-32deg); }
+  50% { opacity: 1; transform: translateX(8px) rotate(-32deg); }
+}
+
+@keyframes avatar-music {
+  from { transform: rotate(25deg) translateY(0); }
+  to { transform: rotate(32deg) translateY(-2px); }
+}
+
+@media (max-width: 599px) {
+  .character-avatar {
+    right: 8px;
+    bottom: calc(62px + env(safe-area-inset-bottom));
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 7px;
+    width: min(224px, calc(100vw - 16px));
+    padding: 6px 8px 6px 6px;
+
+    &__portrait-wrap {
+      width: 70px;
+      height: 92px;
+    }
+
+    &__caption { gap: 2px; }
+    &__action { font-size: 0.7rem !important; }
+    &__phrase { font-size: 0.72rem !important; }
+    &__gear { font-size: 0.58rem !important; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-avatar,
+  .character-avatar * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
 

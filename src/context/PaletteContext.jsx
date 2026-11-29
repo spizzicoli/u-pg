@@ -12,8 +12,17 @@ function readStoredPalette() {
   }
 }
 
+function readStoredAvatarEnabled() {
+  try {
+    return window.localStorage.getItem('kurotsume-avatar-enabled') !== 'false'
+  } catch {
+    return true
+  }
+}
+
 export function PaletteProvider({ children }) {
   const [paletteId, setPaletteId] = useState(readStoredPalette)
+  const [avatarEnabled, setAvatarEnabled] = useState(readStoredAvatarEnabled)
 
   useEffect(() => {
     document.documentElement.dataset.palette = paletteId
@@ -24,8 +33,16 @@ export function PaletteProvider({ children }) {
     }
   }, [paletteId])
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('kurotsume-avatar-enabled', String(avatarEnabled))
+    } catch {
+      // The preference remains active for the current session.
+    }
+  }, [avatarEnabled])
+
   return (
-    <PaletteContext.Provider value={{ paletteId, setPaletteId }}>
+    <PaletteContext.Provider value={{ paletteId, setPaletteId, avatarEnabled, setAvatarEnabled }}>
       {children}
     </PaletteContext.Provider>
   )
