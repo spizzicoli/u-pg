@@ -167,12 +167,14 @@ function CharacterSheet() {
 
   return (
     <Box className="sheet-app">
-      <Header />
       <QuickSectionNav />
 
       <Container maxWidth="xl" className="sheet-grid-container">
         <Box className="sheet-layout">
-          <CombatStats id="combattimento" />
+          <Box className="combat-row">
+            <Header />
+            <CombatStats id="combattimento" />
+          </Box>
 
           <Box id="personaggio">
             <SectionCard title="Caratteristiche, abilità e tiri salvezza" className="character-group">

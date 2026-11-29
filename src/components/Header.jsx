@@ -36,35 +36,13 @@ export default function Header() {
   }
 
   return (
-    <Box className="char-header" component="header">
+    <Box className="char-header">
       <Box className="char-header__inner">
         <Box className="char-header__portrait-frame">
           <img src={immagine} alt={`Ritratto di ${nome}`} className="char-header__portrait" />
           <Box className="char-header__name">
             <EditableField value={nome} onChange={setNome} fullWidth />
           </Box>
-        </Box>
-
-        <Box className="char-header__quick">
-          <Typography component="div" className="char-header__subline">
-            {classi.map((classe, index) => (
-              <React.Fragment key={classe.nome}>
-                {index > 0 && ' / '}
-                {classe.nome} {classe.livello}
-              </React.Fragment>
-            ))}
-          </Typography>
-          <FormControlLabel
-            className="char-header__inspiration"
-            control={
-              <Checkbox
-                checked={!!ispirazione}
-                onChange={(e) => setIspirazione(e.target.checked)}
-                sx={{ color: 'secondary.main', '&.Mui-checked': { color: 'secondary.main' } }}
-              />
-            }
-            label="Ispirazione"
-          />
           <Tooltip title="Informazioni personaggio" arrow>
             <IconButton
               className="char-header__info-button"
@@ -125,6 +103,17 @@ export default function Header() {
               <span>Esperienza</span>
               <EditableField value={esperienza} onChange={setEsperienza} fullWidth />
             </Box>
+            <FormControlLabel
+              className="char-info-grid__inspiration"
+              control={
+                <Checkbox
+                  checked={!!ispirazione}
+                  onChange={(event) => setIspirazione(event.target.checked)}
+                  sx={{ color: 'secondary.main', '&.Mui-checked': { color: 'secondary.main' } }}
+                />
+              }
+              label="Ispirazione Eroica"
+            />
           </Box>
         </DialogContent>
       </Dialog>
