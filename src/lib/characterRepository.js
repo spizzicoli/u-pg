@@ -1,9 +1,15 @@
 import { supabase } from './supabaseClient'
+import { spellIncantationFor } from '../utils/spellIncantations'
 
 const ABILITIES = ['for', 'des', 'cos', 'int', 'sag', 'car']
 
 function isMissingEquipmentTable(error) {
   return error?.code === '42P01' || error?.code === 'PGRST205'
+}
+
+function isMissingSpellWordsColumn(error) {
+  return error?.code === '42703' || error?.code === 'PGRST204' ||
+    /parole_magiche/i.test(error?.message || '')
 }
 
 // ---------------------------------------------------------------
@@ -124,7 +130,8 @@ export async function loadCharacterData(characterId) {
     { data: hitDice, error: hitDiceErr },
     { data: inventory, error: inventoryErr },
     { data: notes, error: notesErr },
-    { data: equipment, error: equipmentErr }
+    { data: equipment, error: equipmentErr },
+    { error: spellWordsErr }
   ] = await Promise.all([
     supabase.from('characters').select('*').eq('id', characterId).single(),
     supabase.from('character_classes').select('*').eq('character_id', characterId).order('ordine'),
@@ -136,13 +143,15 @@ export async function loadCharacterData(characterId) {
     supabase.from('hit_dice').select('*').eq('character_id', characterId).order('ordine'),
     supabase.from('inventory_items').select('*').eq('character_id', characterId).order('ordine'),
     supabase.from('player_notes').select('*').eq('character_id', characterId).order('ordine'),
-    supabase.from('equipment_items').select('*').eq('character_id', characterId).order('ordine')
+    supabase.from('equipment_items').select('*').eq('character_id', characterId).order('ordine'),
+    supabase.from('spells').select('parole_magiche').limit(1)
   ])
 
   const firstError =
     charErr || classesErr || skillsErr || attacksErr || featuresErr || spellsErr || slotsErr ||
     hitDiceErr || inventoryErr || notesErr ||
-    (equipmentErr && !isMissingEquipmentTable(equipmentErr) ? equipmentErr : null)
+    (equipmentErr && !isMissingEquipmentTable(equipmentErr) ? equipmentErr : null) ||
+    (spellWordsErr && !isMissingSpellWordsColumn(spellWordsErr) ? spellWordsErr : null)
   if (firstError) throw firstError
 
   const base = rowToCharacterPartial(charRow)
@@ -193,6 +202,7 @@ export async function loadCharacterData(characterId) {
   base.featureGroups = groups
 
   base.spells = {
+    paroleStorageReady: !spellWordsErr,
     incantesimi: (spells || []).map((s) => ({
       id: s.id,
       nome: s.nome,
@@ -202,6 +212,7 @@ export async function loadCharacterData(characterId) {
       gittata: s.gittata,
       componenti: s.componenti,
       effetti: s.effetti,
+      paroleMagiche: s.parole_magiche || spellIncantationFor(s.nome),
       daTalento: s.da_talento
     })),
     slots: (slots || []).map((s) => ({
@@ -305,6 +316,9 @@ export async function saveCharacterData(characterId, state) {
     gittata: s.gittata,
     componenti: s.componenti,
     effetti: s.effetti,
+    ...(state.spells.paroleStorageReady !== false
+      ? { parole_magiche: s.paroleMagiche || spellIncantationFor(s.nome) }
+      : {}),
     da_talento: !!s.daTalento
   }))
 

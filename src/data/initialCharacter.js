@@ -233,6 +233,7 @@ const initialCharacter = {
   },
 
   spells: {
+    paroleStorageReady: true,
     incantesimi: [
       {
         id: id('spell'),
@@ -242,6 +243,7 @@ const initialCharacter = {
         tipoAzione: 'Azione',
         gittata: 'Contatto',
         componenti: 'V, S',
+        paroleMagiche: 'Fulmine, serra, colpisci',
         effetti:
           'Attacco in mischia con incantesimo (vantaggio se il bersaglio indossa armatura di metallo). Se colpisci: 3d8 danni da fulmine (scala con il livello del personaggio) e il bersaglio non può compiere reazioni fino all\u2019inizio del suo turno successivo.',
         daTalento: false
@@ -254,6 +256,7 @@ const initialCharacter = {
         tipoAzione: 'Azione',
         gittata: '18 m',
         componenti: 'V, S',
+        paroleMagiche: 'Brina, arresta, congela',
         effetti:
           'Attacco a distanza con incantesimo. Se colpisci: 3d8 danni da freddo e la velocità del bersaglio è ridotta di 3 m fino all\u2019inizio del tuo turno successivo.',
         daTalento: false
@@ -266,6 +269,7 @@ const initialCharacter = {
         tipoAzione: 'Azione',
         gittata: 'Te stesso',
         componenti: 'S, M (un pizzico di trucco applicato sul viso)',
+        paroleMagiche: 'Sorriso, fiducia, oblio',
         effetti:
           'Per la durata, hai vantaggio alle prove di Carisma verso una creatura non ostile che scegli. Quando l\u2019incantesimo termina, il bersaglio capisce di essere stato influenzato magicamente e può diventare ostile. Durata: Concentrazione, fino a 1 minuto.',
         daTalento: false
@@ -278,6 +282,7 @@ const initialCharacter = {
         tipoAzione: 'Reazione',
         gittata: 'Te stesso',
         componenti: 'V, S',
+        paroleMagiche: 'Aegis, ferma, respingi',
         effetti:
           'Scatenata quando vieni colpito da un tiro per colpire o sei bersaglio dell\u2019incantesimo Dardo Incantato. Fino all\u2019inizio del tuo turno successivo ottieni +5 alla CA (incluso contro l\u2019attacco scatenante) e immunità ai danni da Dardo Incantato. Durata: 1 turno.',
         daTalento: false
@@ -290,6 +295,7 @@ const initialCharacter = {
         tipoAzione: 'Azione Bonus',
         gittata: 'Te stesso',
         componenti: 'V, S',
+        paroleMagiche: 'Velo, slancio, fuggi',
         effetti: 'Per la durata puoi usare Scatto come azione bonus in ogni tuo turno. Durata: Concentrazione, fino a 10 minuti.',
         daTalento: false
       },
@@ -301,6 +307,7 @@ const initialCharacter = {
         tipoAzione: 'Azione',
         gittata: 'Te stesso (cubo di 4,5 m)',
         componenti: 'V, S, M (un pizzico di lana o pelo di castoro)',
+        paroleMagiche: 'Tuono, frantuma, respingi',
         effetti:
           'Ogni creatura nell\u2019area effettua un TS su Costituzione: se fallisce subisce 2d8 danni tonanti ed è spinta di 3 m; se ha successo subisce metà danni senza essere spinta. Oggetti non fissati e non indossati nell\u2019area vengono spinti di 3 m.',
         daTalento: false
@@ -313,6 +320,7 @@ const initialCharacter = {
         tipoAzione: 'Azione',
         gittata: 'Contatto',
         componenti: 'V, S',
+        paroleMagiche: 'Ombra, lacera, consuma',
         effetti: 'Attacco in mischia con incantesimo. Se colpisci: 3d10 danni necrotici.',
         daTalento: true
       },
@@ -324,6 +332,7 @@ const initialCharacter = {
         tipoAzione: 'Azione',
         gittata: 'Te stesso',
         componenti: 'V, S',
+        paroleMagiche: 'Specchio, moltiplica, confondi',
         effetti:
           'Crei tre duplicati illusori di te stesso. Finché durano, ogni volta che vieni bersagliato da un attacco tira 1d20: con un risultato sufficiente a colpire, l\u2019attacco colpisce un duplicato invece di te. Ogni colpo subito distrugge un duplicato. Durata: 1 minuto.',
         daTalento: false
@@ -336,6 +345,7 @@ const initialCharacter = {
         tipoAzione: 'Azione Bonus',
         gittata: 'Te stesso',
         componenti: 'V',
+        paroleMagiche: 'Nebbia, varco, altrove',
         effetti: 'Ti circondi brevemente di nebbia argentea e ti teletrasporti fino a 9 m in uno spazio libero che riesci a vedere.',
         daTalento: false
       },
@@ -347,6 +357,7 @@ const initialCharacter = {
         tipoAzione: 'Azione',
         gittata: '18 m',
         componenti: 'V, M (pece e carbone)',
+        paroleMagiche: 'Nox, vela, divora',
         effetti:
           'Oscurità magica riempie una sfera di raggio 4,5 m centrata su un punto entro gittata, oscurando la visione normale e la scurovisione. Durata: Concentrazione, fino a 10 minuti.',
         daTalento: false
@@ -359,6 +370,7 @@ const initialCharacter = {
         tipoAzione: 'Azione',
         gittata: 'Contatto',
         componenti: 'V, S, M (un ciglio d\u2019occhio avvolto nella gomma arabica)',
+        paroleMagiche: 'Velo, silenzio, sparisci',
         effetti:
           'La creatura toccata diventa invisibile finché l\u2019incantesimo non termina. L\u2019effetto termina anticipatamente se il bersaglio attacca o lancia un incantesimo. Durata: Concentrazione, fino a 1 ora.',
         daTalento: true

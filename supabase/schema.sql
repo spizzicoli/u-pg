@@ -143,6 +143,7 @@ create table if not exists spells (
   gittata       text,
   componenti    text,
   effetti       text,
+  parole_magiche text not null default '',
   da_talento    boolean not null default false
 );
 

@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { Box, Typography, IconButton, Button, Chip } from '@mui/material'
+import { Alert, Box, Typography, IconButton, Button, Chip } from '@mui/material'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import AddIcon from '@mui/icons-material/Add'
 import { useField } from '../context/CharacterContext'
@@ -8,6 +8,7 @@ import { newId } from '../utils/dnd'
 import EditableField from './EditableField'
 import UsageTracker from './UsageTracker'
 import SectionCard from './SectionCard'
+import { spellIncantationFor } from '../utils/spellIncantations'
 
 function levelLabel(lv) {
   return Number(lv) === 0 ? 'Trucchetto' : `Livello ${lv}`
@@ -56,12 +57,14 @@ function SpellCard({ spell, onUpdate, onRemove }) {
           <span className="spell-card__field-label">Gittata</span>
           <EditableField value={spell.gittata} onChange={(v) => onUpdate({ ...spell, gittata: v })} fullWidth />
         </Box>
-        <Box className="spell-card__field">
+        <Box className="spell-card__field spell-card__field--components">
           <span className="spell-card__field-label">Componenti</span>
           <EditableField
             value={spell.componenti}
             onChange={(v) => onUpdate({ ...spell, componenti: v })}
+            multiline
             fullWidth
+            placeholder="Componenti dell’incantesimo"
           />
         </Box>
       </Box>
@@ -76,6 +79,15 @@ function SpellCard({ spell, onUpdate, onRemove }) {
           placeholder="Descrivi l'effetto dell'incantesimo…"
         />
       </Box>
+
+      <Box className="spell-card__incantation">
+        <span className="spell-card__field-label">Formula da pronunciare</span>
+        <EditableField
+          value={spell.paroleMagiche || spellIncantationFor(spell.nome)}
+          onChange={(paroleMagiche) => onUpdate({ ...spell, paroleMagiche })}
+          fullWidth
+        />
+      </Box>
     </Box>
   )
 }
@@ -83,6 +95,7 @@ function SpellCard({ spell, onUpdate, onRemove }) {
 export default function SpellsPanel() {
   const [incantesimi, setIncantesimi] = useField(['spells', 'incantesimi'])
   const [slots, setSlots] = useField(['spells', 'slots'])
+  const [paroleStorageReady] = useField(['spells', 'paroleStorageReady'])
   const { spellSaveDC, spellAttackBonus } = useDerived()
 
   const groups = useMemo(() => {
@@ -110,6 +123,7 @@ export default function SpellsPanel() {
         gittata: '9 m',
         componenti: 'V, S',
         effetti: '',
+        paroleMagiche: spellIncantationFor('Nuovo incantesimo'),
         daTalento: false
       }
     ])
@@ -118,6 +132,11 @@ export default function SpellsPanel() {
 
   return (
     <SectionCard title="Incantesimi" className="spells-panel" defaultExpanded={false}>
+      {paroleStorageReady === false && (
+        <Alert severity="warning" className="spells-panel__migration-notice">
+          Per salvare le formule magiche esegui supabase/spell_words_migration.sql nel SQL Editor di Supabase.
+        </Alert>
+      )}
       <Box className="spells-panel__header">
         <Box className="spells-panel__stat">
           <span className="spells-panel__stat-value">{spellSaveDC}</span>
