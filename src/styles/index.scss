@@ -923,12 +923,19 @@ body {
 // -----------------------------------------------------------
 // ATTACKS
 // -----------------------------------------------------------
+.attacks-panel__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+
 .attack-card {
   border: 1px solid $line;
   border-left: 3px solid $blood;
   border-radius: 6px;
   padding: 9px 10px 10px;
-  margin-bottom: 10px;
+  margin-bottom: 0;
   background: $ink-raised;
 
   &__head {
@@ -1045,6 +1052,12 @@ body {
     color: $parchment-dim !important;
     height: 20px !important;
     font-size: 0.68rem !important;
+  }
+}
+
+@media (min-width: 700px) {
+  .attacks-panel__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
