@@ -23,80 +23,61 @@
   --color-deep: #08090d;
 }
 
-:root[data-palette='maree'] {
-  --color-ink: #10191c;
-  --color-ink-panel: #172529;
-  --color-ink-panel-alt: #20353a;
-  --color-ink-raised: #294148;
-  --color-steel: #67aaa0;
-  --color-steel-dim: #3c716d;
-  --color-gold: #c7ae70;
-  --color-gold-bright: #edd69a;
-  --color-blood: #864653;
-  --color-blood-bright: #d47a78;
-  --color-parchment: #e5eee9;
-  --color-parchment-dim: #a8beb8;
-  --color-line: rgba(103, 170, 160, 0.22);
-  --color-line-strong: rgba(103, 170, 160, 0.42);
-  --color-atmosphere: #1a292c;
-  --color-deep: #091113;
+:root[data-palette='nero-oro'] {
+  --color-ink: #090a0c;
+  --color-ink-panel: #111318;
+  --color-ink-panel-alt: #1a1d23;
+  --color-ink-raised: #24262b;
+  --color-steel: #9a9d9f;
+  --color-steel-dim: #64676a;
+  --color-gold: #c9a84b;
+  --color-gold-bright: #f0cf73;
+  --color-blood: #5f171d;
+  --color-blood-bright: #9d3037;
+  --color-parchment: #f1ead6;
+  --color-parchment-dim: #bbb4a3;
+  --color-line: rgba(214, 179, 91, 0.20);
+  --color-line-strong: rgba(240, 207, 115, 0.38);
+  --color-atmosphere: #14161a;
+  --color-deep: #050608;
 }
 
-:root[data-palette='smeraldo'] {
-  --color-ink: #121a16;
-  --color-ink-panel: #1a251e;
-  --color-ink-panel-alt: #23342a;
-  --color-ink-raised: #2c4034;
-  --color-steel: #79a68a;
-  --color-steel-dim: #496b58;
-  --color-gold: #c9ab56;
-  --color-gold-bright: #e6ca73;
-  --color-blood: #8e3f36;
-  --color-blood-bright: #d06b56;
-  --color-parchment: #e8eadc;
-  --color-parchment-dim: #b0b7a3;
-  --color-line: rgba(140, 173, 104, 0.2);
-  --color-line-strong: rgba(140, 173, 104, 0.4);
-  --color-atmosphere: #1d2b20;
-  --color-deep: #09100c;
+:root[data-palette='bordeaux-oro'] {
+  --color-ink: #15090d;
+  --color-ink-panel: #241017;
+  --color-ink-panel-alt: #351720;
+  --color-ink-raised: #43242b;
+  --color-steel: #aa7e72;
+  --color-steel-dim: #70504a;
+  --color-gold: #c29a55;
+  --color-gold-bright: #ecc66d;
+  --color-blood: #84283d;
+  --color-blood-bright: #c44c64;
+  --color-parchment: #eee3d4;
+  --color-parchment-dim: #baa9a0;
+  --color-line: rgba(194, 154, 85, 0.22);
+  --color-line-strong: rgba(236, 198, 109, 0.40);
+  --color-atmosphere: #2b1519;
+  --color-deep: #0c0708;
 }
 
-:root[data-palette='cremisi'] {
-  --color-ink: #1b1116;
-  --color-ink-panel: #26171e;
-  --color-ink-panel-alt: #37202b;
-  --color-ink-raised: #452936;
-  --color-steel: #a67e91;
-  --color-steel-dim: #70495b;
-  --color-gold: #d2a06b;
-  --color-gold-bright: #efc38a;
-  --color-blood: #9e354b;
-  --color-blood-bright: #e15d70;
-  --color-parchment: #f0e2df;
-  --color-parchment-dim: #c5aaa9;
-  --color-line: rgba(189, 100, 119, 0.22);
-  --color-line-strong: rgba(189, 100, 119, 0.42);
-  --color-atmosphere: #301923;
-  --color-deep: #10090d;
-}
-
-:root[data-palette='basalto'] {
-  --color-ink: #14171a;
-  --color-ink-panel: #1d2226;
-  --color-ink-panel-alt: #2a3237;
-  --color-ink-raised: #354047;
-  --color-steel: #829eab;
-  --color-steel-dim: #586e79;
-  --color-gold: #b99b6d;
-  --color-gold-bright: #dfc18d;
-  --color-blood: #80505a;
-  --color-blood-bright: #c87c7e;
-  --color-parchment: #e5e7e5;
-  --color-parchment-dim: #aeb8b7;
-  --color-line: rgba(142, 157, 168, 0.22);
-  --color-line-strong: rgba(142, 157, 168, 0.42);
-  --color-atmosphere: #232a2f;
-  --color-deep: #0b0e10;
+:root[data-palette='petrolio-argento'] {
+  --color-ink: #091619;
+  --color-ink-panel: #10262a;
+  --color-ink-panel-alt: #18383d;
+  --color-ink-raised: #24474d;
+  --color-steel: #aebfc1;
+  --color-steel-dim: #73888b;
+  --color-gold: #b7c5c6;
+  --color-gold-bright: #edf3f1;
+  --color-blood: #4f5660;
+  --color-blood-bright: #8c9a9f;
+  --color-parchment: #edf2ef;
+  --color-parchment-dim: #b6c5c4;
+  --color-line: rgba(174, 191, 193, 0.20);
+  --color-line-strong: rgba(237, 243, 241, 0.38);
+  --color-atmosphere: #173238;
+  --color-deep: #061114;
 }
 
 $ink: var(--color-ink);

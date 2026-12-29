@@ -6,6 +6,8 @@ const PaletteContext = createContext(null)
 function readStoredPalette() {
   try {
     const stored = window.localStorage.getItem('kurotsume-palette')
+    const legacyPaletteIds = ['maree', 'smeraldo', 'cremisi', 'basalto']
+    if (legacyPaletteIds.includes(stored)) return defaultPalette
     return stored && paletteById[stored] ? stored : defaultPalette
   } catch {
     return defaultPalette

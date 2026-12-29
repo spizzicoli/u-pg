@@ -14,51 +14,39 @@ export const palettes = [
     }
   },
   {
-    id: 'maree',
-    name: 'Maree',
-    swatch: '#54aaa0',
+    id: 'nero-oro',
+    name: 'Nero / Oro',
+    swatch: '#d6b35b',
     colors: {
-      ink: '#10191c', inkPanel: '#172529', inkPanelAlt: '#20353a', inkRaised: '#294148',
-      steel: '#67aaa0', steelDim: '#3c716d', gold: '#c7ae70', goldBright: '#edd69a',
-      blood: '#864653', bloodBright: '#d47a78', parchment: '#e5eee9', parchmentDim: '#a8beb8',
-      line: 'rgba(103, 170, 160, 0.22)', lineStrong: 'rgba(103, 170, 160, 0.42)',
-      atmosphere: '#1a292c', deep: '#091113'
+      ink: '#090a0c', inkPanel: '#111318', inkPanelAlt: '#1a1d23', inkRaised: '#24262b',
+      steel: '#9a9d9f', steelDim: '#64676a', gold: '#c9a84b', goldBright: '#f0cf73',
+      blood: '#5f171d', bloodBright: '#9d3037', parchment: '#f1ead6', parchmentDim: '#bbb4a3',
+      line: 'rgba(214, 179, 91, 0.20)', lineStrong: 'rgba(240, 207, 115, 0.38)',
+      atmosphere: '#14161a', deep: '#050608'
     }
   },
   {
-    id: 'smeraldo',
-    name: 'Smeraldo',
-    swatch: '#8cad68',
+    id: 'bordeaux-oro',
+    name: 'Bordeaux / Oro',
+    swatch: '#d1a15a',
     colors: {
-      ink: '#121a16', inkPanel: '#1a251e', inkPanelAlt: '#23342a', inkRaised: '#2c4034',
-      steel: '#79a68a', steelDim: '#496b58', gold: '#c9ab56', goldBright: '#e6ca73',
-      blood: '#8e3f36', bloodBright: '#d06b56', parchment: '#e8eadc', parchmentDim: '#b0b7a3',
-      line: 'rgba(140, 173, 104, 0.2)', lineStrong: 'rgba(140, 173, 104, 0.4)',
-      atmosphere: '#1d2b20', deep: '#09100c'
+      ink: '#15090d', inkPanel: '#241017', inkPanelAlt: '#351720', inkRaised: '#43242b',
+      steel: '#aa7e72', steelDim: '#70504a', gold: '#c29a55', goldBright: '#ecc66d',
+      blood: '#84283d', bloodBright: '#c44c64', parchment: '#eee3d4', parchmentDim: '#baa9a0',
+      line: 'rgba(194, 154, 85, 0.22)', lineStrong: 'rgba(236, 198, 109, 0.40)',
+      atmosphere: '#2b1519', deep: '#0c0708'
     }
   },
   {
-    id: 'cremisi',
-    name: 'Cremisi',
-    swatch: '#bd6477',
+    id: 'petrolio-argento',
+    name: 'Petrolio / Argento',
+    swatch: '#b9c8cb',
     colors: {
-      ink: '#1b1116', inkPanel: '#26171e', inkPanelAlt: '#37202b', inkRaised: '#452936',
-      steel: '#a67e91', steelDim: '#70495b', gold: '#d2a06b', goldBright: '#efc38a',
-      blood: '#9e354b', bloodBright: '#e15d70', parchment: '#f0e2df', parchmentDim: '#c5aaa9',
-      line: 'rgba(189, 100, 119, 0.22)', lineStrong: 'rgba(189, 100, 119, 0.42)',
-      atmosphere: '#301923', deep: '#10090d'
-    }
-  },
-  {
-    id: 'basalto',
-    name: 'Basalto',
-    swatch: '#8e9da8',
-    colors: {
-      ink: '#14171a', inkPanel: '#1d2226', inkPanelAlt: '#2a3237', inkRaised: '#354047',
-      steel: '#829eab', steelDim: '#586e79', gold: '#b99b6d', goldBright: '#dfc18d',
-      blood: '#80505a', bloodBright: '#c87c7e', parchment: '#e5e7e5', parchmentDim: '#aeb8b7',
-      line: 'rgba(142, 157, 168, 0.22)', lineStrong: 'rgba(142, 157, 168, 0.42)',
-      atmosphere: '#232a2f', deep: '#0b0e10'
+      ink: '#091619', inkPanel: '#10262a', inkPanelAlt: '#18383d', inkRaised: '#24474d',
+      steel: '#aebfc1', steelDim: '#73888b', gold: '#b7c5c6', goldBright: '#edf3f1',
+      blood: '#4f5660', bloodBright: '#8c9a9f', parchment: '#edf2ef', parchmentDim: '#b6c5c4',
+      line: 'rgba(174, 191, 193, 0.20)', lineStrong: 'rgba(237, 243, 241, 0.38)',
+      atmosphere: '#173238', deep: '#061114'
     }
   }
 ]
