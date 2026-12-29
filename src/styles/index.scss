@@ -501,20 +501,6 @@ body {
     object-position: center 24%;
   }
 
-  &__action-icon {
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    display: grid;
-    width: 25px;
-    height: 25px;
-    place-items: center;
-    color: $gold-bright;
-    border: 1px solid $line-strong;
-    border-radius: 50%;
-    background: rgba(14, 16, 23, 0.84);
-  }
-
   &__close {
     position: absolute !important;
     top: 3px;

@@ -1,18 +1,14 @@
 import React, { useEffect, useState } from 'react'
 import { Box, IconButton, Tooltip, Typography } from '@mui/material'
 import CloseIcon from '@mui/icons-material/Close'
-import SelfImprovementIcon from '@mui/icons-material/SelfImprovement'
-import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh'
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
-import MusicNoteIcon from '@mui/icons-material/MusicNote'
 import { useCharacter } from '../context/CharacterContext'
 import { usePalette } from '../context/PaletteContext'
 
 const actions = [
-  { id: 'meditate', label: 'In meditazione', phrase: 'Il respiro si accorda con l’ombra.', Icon: SelfImprovementIcon, image: '/kuro-meditazione.jpeg' },
-  { id: 'polish', label: 'Pulisce la katana', phrase: 'La lama torna a brillare.', Icon: AutoFixHighIcon, image: '/kuro-pulizia.jpeg' },
-  { id: 'bow', label: 'Saluta con un inchino', phrase: 'Onore prima della battaglia.', Icon: KeyboardArrowDownIcon, image: '/kurotsume.jpeg' },
-  { id: 'shamisen', label: 'Suona lo shamisen', phrase: 'Una melodia attraversa il silenzio.', Icon: MusicNoteIcon, image: '/kuro-chitarra.jpeg' }
+  { id: 'meditate', label: 'In meditazione', phrase: 'Il respiro si accorda con l’ombra.', image: '/kuro-meditazione.jpeg' },
+  { id: 'polish', label: 'Pulisce la katana', phrase: 'La lama torna a brillare.', image: '/kuro-pulizia.jpeg' },
+  { id: 'bow', label: 'Saluta con un inchino', phrase: 'Onore prima della battaglia.', image: '/kurotsume.jpeg' },
+  { id: 'shamisen', label: 'Suona lo shamisen', phrase: 'Una melodia attraversa il silenzio.', image: '/kuro-chitarra.jpeg' }
 ]
 
 function equippedDescription(character) {
@@ -63,7 +59,6 @@ export default function CharacterAvatarOverlay() {
 
   if (!avatarEnabled || !action) return null
 
-  const ActionIcon = action.Icon
   const gearDescription = equippedDescription(character)
 
   return (
@@ -92,9 +87,6 @@ export default function CharacterAvatarOverlay() {
           src={action.image || character.info.immagine || '/kurotsume.jpeg'}
           alt={`Ritratto di Kurotsume: ${action.label.toLowerCase()}`}
         />
-        <Box className="character-avatar__action-icon" aria-hidden="true">
-          <ActionIcon fontSize="small" />
-        </Box>
         {action.id === 'polish' && <Box className="character-avatar__katana" aria-hidden="true" />}
         {action.id === 'shamisen' && (
           <Box className="character-avatar__shamisen" aria-hidden="true">
