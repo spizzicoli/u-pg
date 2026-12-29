@@ -557,69 +557,6 @@ body {
   &--shamisen .character-avatar__portrait {
     animation: avatar-shamisen 1.7s ease-in-out infinite;
   }
-
-  &__katana {
-    position: absolute;
-    top: 53%;
-    left: -18%;
-    width: 136%;
-    height: 3px;
-    border: 1px solid rgba(236, 231, 218, 0.8);
-    border-radius: 50%;
-    background: linear-gradient(90deg, transparent, $steel, $parchment, $gold-bright, transparent);
-    box-shadow: 0 0 10px rgba(227, 189, 82, 0.75);
-    transform: rotate(-32deg);
-    animation: avatar-blade 1.6s ease-in-out infinite;
-  }
-
-  &__shamisen {
-    position: absolute;
-    right: 11px;
-    bottom: 8px;
-    width: 18px;
-    height: 52px;
-    border-radius: 3px 3px 7px 7px;
-    background: linear-gradient(90deg, #21120f, #75422c 45%, #291713);
-    box-shadow: 0 0 7px rgba(0, 0, 0, 0.65);
-    transform: rotate(28deg);
-    animation: avatar-music 0.7s ease-in-out infinite alternate;
-
-    &::before {
-      position: absolute;
-      top: -25px;
-      left: 7px;
-      width: 4px;
-      height: 31px;
-      content: '';
-      border-radius: 2px;
-      background: linear-gradient(90deg, #291713, #9b6845, #291713);
-    }
-
-    &::after {
-      position: absolute;
-      right: -5px;
-      bottom: 4px;
-      left: -5px;
-      height: 29px;
-      content: '';
-      border: 2px solid #9b6845;
-      border-radius: 50%;
-      background: radial-gradient(ellipse, #c9a477 0 12%, #603825 16% 65%, #241612 70%);
-    }
-
-    span {
-      position: absolute;
-      z-index: 1;
-      top: -21px;
-      bottom: 7px;
-      left: 7px;
-      width: 1px;
-      background: rgba(239, 195, 138, 0.8);
-    }
-
-    span:nth-child(2) { left: 10px; }
-    span:nth-child(3) { left: 13px; }
-  }
 }
 
 @keyframes avatar-enter {
@@ -645,16 +582,6 @@ body {
 @keyframes avatar-shamisen {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-3px); }
-}
-
-@keyframes avatar-blade {
-  0%, 100% { opacity: 0.3; transform: translateX(-8px) rotate(-32deg); }
-  50% { opacity: 1; transform: translateX(8px) rotate(-32deg); }
-}
-
-@keyframes avatar-music {
-  from { transform: rotate(25deg) translateY(0); }
-  to { transform: rotate(32deg) translateY(-2px); }
 }
 
 @media (max-width: 599px) {

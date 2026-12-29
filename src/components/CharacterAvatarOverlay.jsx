@@ -87,14 +87,6 @@ export default function CharacterAvatarOverlay() {
           src={action.image || character.info.immagine || '/kurotsume.jpeg'}
           alt={`Ritratto di Kurotsume: ${action.label.toLowerCase()}`}
         />
-        {action.id === 'polish' && <Box className="character-avatar__katana" aria-hidden="true" />}
-        {action.id === 'shamisen' && (
-          <Box className="character-avatar__shamisen" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </Box>
-        )}
       </Box>
 
       <Box className="character-avatar__caption">
