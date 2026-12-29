@@ -9,10 +9,10 @@ import { useCharacter } from '../context/CharacterContext'
 import { usePalette } from '../context/PaletteContext'
 
 const actions = [
-  { id: 'meditate', label: 'In meditazione', phrase: 'Il respiro si accorda con l’ombra.', Icon: SelfImprovementIcon },
-  { id: 'polish', label: 'Pulisce la katana', phrase: 'La lama torna a brillare.', Icon: AutoFixHighIcon },
-  { id: 'bow', label: 'Saluta con un inchino', phrase: 'Onore prima della battaglia.', Icon: KeyboardArrowDownIcon },
-  { id: 'shamisen', label: 'Suona lo shamisen', phrase: 'Una melodia attraversa il silenzio.', Icon: MusicNoteIcon }
+  { id: 'meditate', label: 'In meditazione', phrase: 'Il respiro si accorda con l’ombra.', Icon: SelfImprovementIcon, image: '/kuro-meditazione.jpeg' },
+  { id: 'polish', label: 'Pulisce la katana', phrase: 'La lama torna a brillare.', Icon: AutoFixHighIcon, image: '/kuro-pulizia.jpeg' },
+  { id: 'bow', label: 'Saluta con un inchino', phrase: 'Onore prima della battaglia.', Icon: KeyboardArrowDownIcon, image: '/kurotsume.jpeg' },
+  { id: 'shamisen', label: 'Suona lo shamisen', phrase: 'Una melodia attraversa il silenzio.', Icon: MusicNoteIcon, image: '/kuro-chitarra.jpeg' }
 ]
 
 function equippedDescription(character) {
@@ -89,7 +89,7 @@ export default function CharacterAvatarOverlay() {
       <Box className="character-avatar__portrait-wrap">
         <img
           className="character-avatar__portrait"
-          src={character.info.immagine || '/kurotsume.png'}
+          src={action.image || character.info.immagine || '/kurotsume.jpeg'}
           alt={`Ritratto di Kurotsume: ${action.label.toLowerCase()}`}
         />
         <Box className="character-avatar__action-icon" aria-hidden="true">

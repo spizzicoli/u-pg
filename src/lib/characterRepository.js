@@ -63,9 +63,9 @@ function rowToCharacterPartial(row) {
   return {
     info: {
       nome: row.nome,
-      immagine: row.immagine === '/kurotsume-shadarkai.png' || row.immagine === '/kurotsume.png'
-        ? '/kurotsume.png'
-        : (row.immagine || '/kurotsume.png'),
+      immagine: ['/kurotsume.png', '/kurotsume-shadarkai.png', '/kurotsume.jpeg'].includes(row.immagine)
+        ? '/kurotsume.jpeg'
+        : (row.immagine || '/kurotsume.jpeg'),
       razza: row.razza,
       classi: [], // riempito da character_classes
       livelloTotale: row.livello_totale,
