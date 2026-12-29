@@ -66,10 +66,15 @@ export default function useDerived() {
 
     const carryMax = carryCapacity(abilityScores.for)
     const liftMax = liftCapacity(abilityScores.for)
-    const carryCurrent = c.inventory.reduce(
+    const inventoryWeight = c.inventory.reduce(
       (sum, item) => sum + (Number(item.peso) || 0) * (Number(item.quantita) || 0),
       0
     )
+    const coinCount = (Number(c.currency?.mp) || 0) +
+      (Number(c.currency?.mo) || 0) +
+      (Number(c.currency?.ma) || 0)
+    const coinWeight = (coinCount / 50) * 0.45359237
+    const carryCurrent = inventoryWeight + coinWeight
 
     return {
       mods,
@@ -90,6 +95,9 @@ export default function useDerived() {
       spellAttackBonus,
       carryMax,
       liftMax,
+      inventoryWeight,
+      coinCount,
+      coinWeight,
       carryCurrent
     }
   }, [c])

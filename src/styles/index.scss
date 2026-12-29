@@ -2033,6 +2033,14 @@ body {
     font-weight: 700;
   }
 
+  &__weight {
+    grid-column: 1 / -1;
+    margin-top: 2px !important;
+    color: $parchment-dim !important;
+    font-size: 0.68rem !important;
+    text-align: right;
+  }
+
   .editable-stat {
     min-width: 28px;
     color: $gold-bright;

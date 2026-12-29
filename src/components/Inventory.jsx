@@ -11,7 +11,7 @@ import SectionCard from './SectionCard'
 export default function Inventory({ embedded = false }) {
   const c = useCharacter()
   const dispatch = useCharacterDispatch()
-  const { carryCurrent, carryMax, liftMax } = useDerived()
+  const { carryCurrent, carryMax, liftMax, coinCount, coinWeight } = useDerived()
   const [nuovo, setNuovo] = useState({ nome: '', peso: '', quantita: 1 })
   const [currency, setCurrency] = useField(['currency'])
 
@@ -166,6 +166,9 @@ export default function Inventory({ embedded = false }) {
             variant="stat"
           />
         </Box>
+        <Typography className="currency-row__weight">
+          {coinCount} monete · {coinWeight.toFixed(2)} kg
+        </Typography>
       </Box>
 
       <Button size="small" onClick={addItem} startIcon={<AddIcon />} className="inventory-panel__add-btn">
