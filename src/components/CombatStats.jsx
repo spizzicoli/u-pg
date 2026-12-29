@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Box, Button, TextField } from '@mui/material'
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline'
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import { useField } from '../context/CharacterContext'
 import useDerived from '../hooks/useDerived'
 import { fmtMod } from '../utils/dnd'
@@ -10,6 +11,7 @@ import SectionCard from './SectionCard'
 
 export default function CombatStats({ id }) {
   const [damageInput, setDamageInput] = useState('')
+  const [healingInput, setHealingInput] = useState('')
   const [acBase, setAcBase] = useField(['combat', 'acBase'])
   const [acAltriBonus, setAcAltriBonus] = useField(['combat', 'acAltriBonus'])
   const [hpMax, setHpMax] = useField(['combat', 'hpMax'])
@@ -26,6 +28,14 @@ export default function CombatStats({ id }) {
     setHpTemp((Number(hpTemp) || 0) - absorbedByTempHp)
     setHpCurrent(Math.max(0, (Number(hpCurrent) || 0) - (damage - absorbedByTempHp)))
     setDamageInput('')
+  }
+
+  const applyHealing = () => {
+    const healing = Math.max(0, Number(healingInput) || 0)
+    if (!healing) return
+
+    setHpCurrent(Math.min(Number(hpMax) || 0, (Number(hpCurrent) || 0) + healing))
+    setHealingInput('')
   }
 
   return (
@@ -65,27 +75,53 @@ export default function CombatStats({ id }) {
       </Box>
 
       <Box className="damage-entry">
-        <TextField
-          size="small"
-          type="number"
-          label="Danni subiti"
-          value={damageInput}
-          onChange={(event) => setDamageInput(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter') applyDamage()
-          }}
-          inputProps={{ min: 0, step: 1 }}
-        />
-        <Button
-          size="small"
-          variant="outlined"
-          color="error"
-          startIcon={<RemoveCircleOutlineIcon />}
-          onClick={applyDamage}
-          disabled={!(Number(damageInput) > 0)}
-        >
-          Applica
-        </Button>
+        <Box className="damage-entry__action">
+          <TextField
+            size="small"
+            type="number"
+            label="Danni subiti"
+            value={damageInput}
+            onChange={(event) => setDamageInput(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') applyDamage()
+            }}
+            inputProps={{ min: 0, step: 1 }}
+          />
+          <Button
+            size="small"
+            variant="outlined"
+            color="error"
+            startIcon={<RemoveCircleOutlineIcon />}
+            onClick={applyDamage}
+            disabled={!(Number(damageInput) > 0)}
+          >
+            Applica
+          </Button>
+        </Box>
+
+        <Box className="damage-entry__action">
+          <TextField
+            size="small"
+            type="number"
+            label="Danni guariti"
+            value={healingInput}
+            onChange={(event) => setHealingInput(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') applyHealing()
+            }}
+            inputProps={{ min: 0, step: 1 }}
+          />
+          <Button
+            size="small"
+            variant="outlined"
+            color="success"
+            startIcon={<AddCircleOutlineIcon />}
+            onClick={applyHealing}
+            disabled={!(Number(healingInput) > 0)}
+          >
+            Guarisci
+          </Button>
+        </Box>
       </Box>
 
       <Box className="hit-dice">

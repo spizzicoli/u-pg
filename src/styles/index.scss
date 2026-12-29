@@ -1296,13 +1296,21 @@ body {
 }
 
 .damage-entry {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
 
+  &__action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
   .MuiTextField-root {
-    width: 128px;
+    width: min(128px, 100%);
   }
 
   .MuiInputBase-root {
@@ -1316,6 +1324,20 @@ body {
   .MuiButton-root {
     min-width: 0;
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 599px) {
+  .damage-entry {
+    grid-template-columns: minmax(0, 1fr);
+
+    &__action {
+      width: 100%;
+    }
+
+    .MuiTextField-root {
+      width: 128px;
+    }
   }
 }
 
