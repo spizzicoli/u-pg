@@ -59,6 +59,9 @@ create table if not exists characters (
   hp_max              integer not null default 10,
   hp_current          integer not null default 10,
   hp_temp             integer not null default 0,
+  mp                  integer not null default 0,
+  mo                  integer not null default 0,
+  ma                  integer not null default 0,
 
   -- Background
   background_nome     text,

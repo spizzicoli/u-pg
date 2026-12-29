@@ -35,6 +35,9 @@ function characterToRow(state) {
     hp_max: Number(state.combat.hpMax) || 0,
     hp_current: Number(state.combat.hpCurrent) || 0,
     hp_temp: Number(state.combat.hpTemp) || 0,
+    mp: Number(state.currency?.mp) || 0,
+    mo: Number(state.currency?.mo) || 0,
+    ma: Number(state.currency?.ma) || 0,
 
     background_nome: state.background.nome,
     background_testo: state.background.testo,
@@ -81,6 +84,14 @@ function rowToCharacterPartial(row) {
       hpCurrent: row.hp_current,
       hpTemp: row.hp_temp,
       hitDice: [] // riempito da hit_dice
+    },
+    currencyStorageReady: Object.prototype.hasOwnProperty.call(row, 'mp') &&
+      Object.prototype.hasOwnProperty.call(row, 'mo') &&
+      Object.prototype.hasOwnProperty.call(row, 'ma'),
+    currency: {
+      mp: Number(row.mp) || 0,
+      mo: Number(row.mo) || 0,
+      ma: Number(row.ma) || 0
     },
     background: {
       nome: row.background_nome,
@@ -155,6 +166,11 @@ export async function loadCharacterData(characterId) {
   if (firstError) throw firstError
 
   const base = rowToCharacterPartial(charRow)
+  base.currency = {
+    mp: Number(charRow.mp) || 0,
+    mo: Number(charRow.mo) || 0,
+    ma: Number(charRow.ma) || 0
+  }
 
   base.info.classi = (classes || []).map((c) => ({
     nome: c.nome,
@@ -253,6 +269,11 @@ export async function loadCharacterData(characterId) {
 // ---------------------------------------------------------------
 export async function saveCharacterData(characterId, state) {
   const charRow = characterToRow(state)
+  if (state.currencyStorageReady === false) {
+    delete charRow.mp
+    delete charRow.mo
+    delete charRow.ma
+  }
 
   const replaceChildren = async (table, rows) => {
     const { error: delErr } = await supabase.from(table).delete().eq('character_id', characterId)

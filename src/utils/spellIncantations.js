@@ -1,19 +1,19 @@
 const phrasesBySpell = {
-  'stretta folgorante': 'Fulmine, serra, colpisci',
-  'passo di gelo': 'Brina, arresta, congela',
-  'raggio di gelo': 'Brina, arresta, congela',
-  amicizia: 'Sorriso, fiducia, oblio',
-  scudo: 'Aegis, ferma, respingi',
-  'ritirata rapida': 'Velo, slancio, fuggi',
-  'onda tonante': 'Tuono, frantuma, respingi',
-  'infliggi ferite': 'Ombra, lacera, consuma',
-  'immagine speculare': 'Specchio, moltiplica, confondi',
-  'passo velato': 'Nebbia, varco, altrove',
-  oscurità: 'Nox, vela, divora',
-  invisibilità: 'Velo, silenzio, sparisci'
+  'stretta folgorante': 'Fulgaris, zenth, katar!',
+  'passo di gelo': 'Cryon, vael, mor!',
+  'raggio di gelo': 'Cryon, vael, mor!',
+  amicizia: 'Amarae, solis, ven!',
+  scudo: 'Aegora, thal, vey!',
+  'ritirata rapida': 'Velox, aria, neth!',
+  'onda tonante': 'Torvann, krath, dor!',
+  'infliggi ferite': 'Sanguis, vora, kal!',
+  'immagine speculare': 'Specula, mirr, ven!',
+  'passo velato': 'Nebul, vael, thren!',
+  oscurità: 'Nox, umbra, vor!',
+  invisibilità: 'Velaris, shyn, mora!'
 }
 
 export function spellIncantationFor(name) {
   const key = String(name || '').trim().toLocaleLowerCase('it')
-  return phrasesBySpell[key] || 'Verbo, ombra, risveglia'
+  return phrasesBySpell[key] || 'Astra, vael, orum!'
 }

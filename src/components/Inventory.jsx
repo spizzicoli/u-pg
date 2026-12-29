@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Box, IconButton, Button, LinearProgress, Typography, TextField } from '@mui/material'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import AddIcon from '@mui/icons-material/Add'
-import { useCharacter, useCharacterDispatch } from '../context/CharacterContext'
+import { useCharacter, useCharacterDispatch, useField } from '../context/CharacterContext'
 import useDerived from '../hooks/useDerived'
 import { newId } from '../utils/dnd'
 import EditableField from './EditableField'
@@ -13,6 +13,11 @@ export default function Inventory({ embedded = false }) {
   const dispatch = useCharacterDispatch()
   const { carryCurrent, carryMax, liftMax } = useDerived()
   const [nuovo, setNuovo] = useState({ nome: '', peso: '', quantita: 1 })
+  const [currency, setCurrency] = useField(['currency'])
+
+  const updateCurrency = (key, value) => {
+    setCurrency({ ...currency, [key]: Math.max(0, Number(value) || 0) })
+  }
 
   const percent = carryMax > 0 ? Math.min(100, (carryCurrent / carryMax) * 100) : 0
   const overweight = carryCurrent > carryMax
@@ -131,6 +136,38 @@ export default function Inventory({ embedded = false }) {
           </IconButton>
         </Box>
       </Box>
+
+      <Box className="currency-row">
+        <Typography className="currency-row__title">Monete</Typography>
+        <Box className="currency-row__item">
+          <span className="currency-row__label">MP</span>
+          <EditableField
+            value={currency?.mp || 0}
+            onChange={(value) => updateCurrency('mp', value)}
+            type="number"
+            variant="stat"
+          />
+        </Box>
+        <Box className="currency-row__item">
+          <span className="currency-row__label">MO</span>
+          <EditableField
+            value={currency?.mo || 0}
+            onChange={(value) => updateCurrency('mo', value)}
+            type="number"
+            variant="stat"
+          />
+        </Box>
+        <Box className="currency-row__item">
+          <span className="currency-row__label">MA</span>
+          <EditableField
+            value={currency?.ma || 0}
+            onChange={(value) => updateCurrency('ma', value)}
+            type="number"
+            variant="stat"
+          />
+        </Box>
+      </Box>
+
       <Button size="small" onClick={addItem} startIcon={<AddIcon />} className="inventory-panel__add-btn">
         Aggiungi oggetto
       </Button>

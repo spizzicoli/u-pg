@@ -1980,6 +1980,60 @@ body {
   }
 }
 
+.currency-row {
+  display: grid;
+  grid-template-columns: 82px repeat(3, minmax(54px, 1fr));
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 7px 8px;
+  border: 1px solid $line;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+
+  &__title {
+    color: $gold !important;
+    font-size: 0.7rem !important;
+    text-transform: uppercase;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 28px minmax(28px, 1fr);
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &__label {
+    color: $parchment-dim;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .editable-stat {
+    min-width: 28px;
+    color: $gold-bright;
+    font-family: $font-display;
+    font-size: 1.05rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 599px) {
+  .currency-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    &__title {
+      grid-column: 1 / -1;
+    }
+
+    &__item {
+      grid-template-columns: 24px minmax(24px, 1fr);
+    }
+  }
+}
+
 .inventory-list {
   margin-top: 8px;
 
