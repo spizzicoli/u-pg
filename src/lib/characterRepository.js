@@ -7,6 +7,11 @@ function isMissingEquipmentTable(error) {
   return error?.code === '42P01' || error?.code === 'PGRST205'
 }
 
+function isMissingAncestorSummonsColumn(error) {
+  return error?.code === '42703' || error?.code === 'PGRST204' ||
+    /ancestor_summons/i.test(error?.message || '')
+}
+
 function isMissingSpellWordsColumn(error) {
   return error?.code === '42703' || error?.code === 'PGRST204' ||
     /parole_magiche/i.test(error?.message || '')
@@ -38,6 +43,7 @@ function characterToRow(state) {
     mp: Number(state.currency?.mp) || 0,
     mo: Number(state.currency?.mo) || 0,
     ma: Number(state.currency?.ma) || 0,
+    ancestor_summons: state.ancestorSummons || null,
 
     background_nome: state.background.nome,
     background_testo: state.background.testo,
@@ -90,6 +96,8 @@ function rowToCharacterPartial(row) {
     currencyStorageReady: Object.prototype.hasOwnProperty.call(row, 'mp') &&
       Object.prototype.hasOwnProperty.call(row, 'mo') &&
       Object.prototype.hasOwnProperty.call(row, 'ma'),
+    ancestorSummons: row.ancestor_summons || null,
+    ancestorSummonsStorageReady: Object.prototype.hasOwnProperty.call(row, 'ancestor_summons'),
     currency: {
       mp: Number(row.mp) || 0,
       mo: Number(row.mo) || 0,
@@ -276,6 +284,9 @@ export async function saveCharacterData(characterId, state) {
     delete charRow.mp
     delete charRow.mo
     delete charRow.ma
+  }
+  if (state.ancestorSummonsStorageReady === false) {
+    delete charRow.ancestor_summons
   }
 
   const replaceChildren = async (table, rows) => {

@@ -62,6 +62,7 @@ create table if not exists characters (
   mp                  integer not null default 0,
   mo                  integer not null default 0,
   ma                  integer not null default 0,
+  ancestor_summons    jsonb,
 
   -- Background
   background_nome     text,

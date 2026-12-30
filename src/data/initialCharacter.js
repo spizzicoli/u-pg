@@ -72,6 +72,39 @@ const initialCharacter = {
     { id: 'storia', nome: 'Storia', abilita: 'int', competenza: false }
   ],
 
+  ancestorSummonsStorageReady: false,
+  ancestorSummons: {
+    count: 1,
+    name: 'Antenato guerriero',
+    size: 'Medio',
+    type: 'Shadar-Kai',
+    alignment: 'Qualsiasi allineamento non legale',
+    armorClass: 16,
+    armorNote: 'Cuoio borchiato',
+    initiative: 'Tiro di iniziativa basato sulla Destrezza',
+    hpMax: 65,
+    hpCurrent: 65,
+    hpTemp: 0,
+    hitDice: '10d8 + 20',
+    speed: '9 m',
+    challengeRating: '2',
+    proficiencyBonus: 2,
+    abilities: { for: 15, des: 16, cos: 14, int: 14, sag: 11, car: 14 },
+    savesSkills: 'Tiri salvezza: Des +4, For +5, Sag +2; Abilità: Atletica +4, Inganno +4',
+    senses: 'Percezione passiva 10',
+    languages: 'Comune, abissale',
+    resistances: 'Necrotici',
+    vulnerability: 'Nessuna',
+    multiattack: 'Il capo dei banditi effettua due attacchi in mischia: due con la katana.',
+    weaponName: 'Katana',
+    weaponAttack: '+5 al tiro per colpire',
+    weaponReach: '1,5 m',
+    weaponTarget: 'Un bersaglio',
+    weaponDamage: '6 (1d6 + 3) danni taglienti',
+    reactionName: 'Parata',
+    reaction: 'L’antenato guerriero aggiunge 2 alla sua CA contro un attacco in mischia che lo colpirebbe. Per farlo, deve vedere l’attaccante e deve impugnare un’arma da mischia.'
+  },
+
   combat: {
     acBase: 18,
     acDexBonus: true,
@@ -454,7 +487,8 @@ const initialCharacter = {
     { id: id('item'), nome: 'Olio (fiaschetta)', descrizione: '', peso: 0.45, quantita: 1 },
     { id: id('item'), nome: 'Incenso', descrizione: '', peso: 0.1, quantita: 1 },
     { id: id('item'), nome: 'Candele', descrizione: '', peso: 0.1, quantita: 5 },
-    { id: id('item'), nome: 'Mantello Distorcente', descrizione: 'Ultimo cimelio del Clan della Luna Nera.', peso: 0.5, quantita: 1 }
+    { id: id('item'), nome: 'Mantello Distorcente', descrizione: 'Ultimo cimelio del Clan della Luna Nera.', peso: 0.5, quantita: 1 },
+    { id: id('item'), nome: 'Corno antenati', descrizione: 'Evoca antenati guerrieri; apre la scheda dedicata.', peso: 0.3, quantita: 1 }
   ],
 
   equipment: [],

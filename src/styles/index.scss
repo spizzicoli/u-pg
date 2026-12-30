@@ -2043,6 +2043,16 @@ body {
     font-weight: 600;
   }
 
+  &__ancestor-button {
+    justify-content: flex-start !important;
+    min-width: 0 !important;
+    padding: 2px 0 !important;
+    color: $gold-bright !important;
+    font-family: $font-display !important;
+    text-transform: none !important;
+    text-align: left !important;
+  }
+
   &__items {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2063,6 +2073,143 @@ body {
 
     .editable-field {
       display: block;
+    }
+  }
+}
+
+// -----------------------------------------------------------
+// ANCESTOR SUMMONS
+// -----------------------------------------------------------
+.ancestor-dialog {
+  .MuiDialog-paper {
+    background: $ink-panel !important;
+    border: 1px solid $line-strong;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid $line;
+  }
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: $font-display;
+    color: $gold-bright;
+  }
+
+  &__count {
+    width: 92px;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.42fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  &__portrait {
+    min-height: 320px;
+    border: 1px solid $line;
+    background: $ink-raised;
+
+    img {
+      width: 100%;
+      height: 100%;
+      max-height: 72vh;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+  }
+
+  &__stats {
+    min-width: 0;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 8px;
+
+    &--identity {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    &--abilities {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    &--details {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__hp {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  &__section {
+    margin: 12px 0 6px !important;
+    color: $gold-bright !important;
+    font-family: $font-display !important;
+    font-size: 0.82rem !important;
+  }
+
+  .MuiInputBase-root,
+  .MuiFormLabel-root {
+    color: $parchment;
+  }
+
+  .MuiInputLabel-root {
+    color: $parchment-dim;
+  }
+
+  .MuiOutlinedInput-notchedOutline {
+    border-color: $line;
+  }
+}
+
+@media (max-width: 899px) {
+  .ancestor-dialog {
+    &__layout {
+      grid-template-columns: 1fr;
+    }
+
+    &__portrait {
+      max-height: 280px;
+
+      img {
+        max-height: 280px;
+      }
+    }
+
+    &__grid--identity,
+    &__grid--details {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &__grid--abilities {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 599px) {
+  .ancestor-dialog {
+    &__grid--identity,
+    &__grid--details,
+    &__hp {
+      grid-template-columns: 1fr;
+    }
+
+    &__heading {
+      flex-wrap: wrap;
     }
   }
 }

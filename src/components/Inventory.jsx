@@ -7,12 +7,14 @@ import useDerived from '../hooks/useDerived'
 import { newId } from '../utils/dnd'
 import EditableField from './EditableField'
 import SectionCard from './SectionCard'
+import AncestorSummonsDialog from './AncestorSummonsDialog'
 
 export default function Inventory({ embedded = false }) {
   const c = useCharacter()
   const dispatch = useCharacterDispatch()
   const { carryCurrent, carryMax, liftMax, coinCount, coinWeight } = useDerived()
   const [nuovo, setNuovo] = useState({ nome: '', peso: '', quantita: 1 })
+  const [ancestorOpen, setAncestorOpen] = useState(false)
   const [currency, setCurrency] = useField(['currency'])
 
   const updateCurrency = (key, value) => {
@@ -77,11 +79,21 @@ export default function Inventory({ embedded = false }) {
           {c.inventory.map((item) => (
             <Box key={item.id} className="inventory-item">
               <Box className="inventory-list__row">
-                <EditableField
-                  value={item.nome}
-                  onChange={(v) => updateItem(item.id, 'nome', v)}
-                  fullWidth
-                />
+                {item.nome.trim().toLowerCase() === 'corno antenati' ? (
+                  <Button
+                    className="inventory-list__ancestor-button"
+                    onClick={() => setAncestorOpen(true)}
+                    aria-label="Apri antenati evocati"
+                  >
+                    {item.nome}
+                  </Button>
+                ) : (
+                  <EditableField
+                    value={item.nome}
+                    onChange={(v) => updateItem(item.id, 'nome', v)}
+                    fullWidth
+                  />
+                )}
                 <EditableField
                   value={item.peso}
                   onChange={(v) => updateItem(item.id, 'peso', Number(v) || 0)}
@@ -174,6 +186,8 @@ export default function Inventory({ embedded = false }) {
       <Button size="small" onClick={addItem} startIcon={<AddIcon />} className="inventory-panel__add-btn">
         Aggiungi oggetto
       </Button>
+
+      <AncestorSummonsDialog open={ancestorOpen} onClose={() => setAncestorOpen(false)} />
     </SectionCard>
   )
 }
