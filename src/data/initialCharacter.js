@@ -21,10 +21,10 @@ const initialCharacter = {
     immagine: '/kurotsume.jpeg',
     razza: 'Shadar-Kai (Morte)',
     classi: [
-      { nome: 'Guerriero', sottoclasse: 'Maestro di Battaglia', livello: 9 },
+      { nome: 'Guerriero', sottoclasse: 'Maestro di Battaglia', livello: 10 },
       { nome: 'Stregone', sottoclasse: 'Ombra', livello: 3 }
     ],
-    livelloTotale: 12,
+    livelloTotale: 13,
     allineamento: 'Neutrale',
     eta: 27,
     taglia: 'Media',
@@ -80,7 +80,7 @@ const initialCharacter = {
     hpCurrent: 134,
     hpTemp: 0,
     hitDice: [
-      { id: 'hd-guerriero', dado: 'd10', classe: 'Guerriero', totale: 9, usati: 0 },
+      { id: 'hd-guerriero', dado: 'd10', classe: 'Guerriero', totale: 10, usati: 0 },
       { id: 'hd-stregone', dado: 'd6', classe: 'Stregone', totale: 3, usati: 0 }
     ]
   },
@@ -112,6 +112,27 @@ const initialCharacter = {
     talenti: [
       {
         id: id('feat'),
+        nome: 'Nuova Manovra 1',
+        descrizione: 'Placeholder — modifica questa manovra.',
+        usiMax: 0,
+        usiSpesi: 0
+      },
+      {
+        id: id('feat'),
+        nome: 'Nuova Manovra 2',
+        descrizione: 'Placeholder — modifica questa manovra.',
+        usiMax: 0,
+        usiSpesi: 0
+      },
+      {
+        id: id('feat'),
+        nome: 'Nuova Manovra 3',
+        descrizione: 'Placeholder — modifica questa manovra.',
+        usiMax: 0,
+        usiSpesi: 0
+      },
+      {
+        id: id('feat'),
         nome: 'Iniziato alla Magia (Stregone)',
         descrizione:
           'Concede +1 a Carisma (già incluso nel punteggio), il trucchetto Amicizia e gli incantesimi aggiuntivi Invisibilità e Infliggi Ferite (lanciabili una volta ciascuno per riposo lungo, oltre agli slot incantesimo normali).',
@@ -137,7 +158,7 @@ const initialCharacter = {
       {
         id: id('feat'),
         nome: 'Recuperare Energie',
-        descrizione: 'Azione bonus: recuperi 1d10 + livello da guerriero (9) Punti Ferita. Si ricarica con un riposo breve o lungo.',
+        descrizione: 'Azione bonus: recuperi 1d10 + livello da guerriero (10) Punti Ferita. Si ricarica con un riposo breve o lungo.',
         usiMax: 1,
         usiSpesi: 0
       },
@@ -159,7 +180,7 @@ const initialCharacter = {
         id: id('feat'),
         nome: 'Dadi Superiorità (d8) — Maestro di Battaglia',
         descrizione: 'Manovre conosciute: Attacco Preciso, Attacco Sbilanciante, Attacco Disarmante, Attacco Minaccioso. Si ricaricano con un riposo breve o lungo.',
-        usiMax: 4,
+        usiMax: 5,
         usiSpesi: 0
       }
     ],

@@ -3,6 +3,94 @@ import { spellIncantationFor } from '../utils/spellIncantations'
 
 const ABILITIES = ['for', 'des', 'cos', 'int', 'sag', 'car']
 
+function normalizeFighterProgression(state) {
+  let changed = false
+
+  if (state.info) {
+    state.info.livelloTotale = 13
+    if (Array.isArray(state.info.classi)) {
+      const normalizedClasses = []
+      state.info.classi.forEach((classe) => {
+        if (normalizedClasses.some((entry) => entry.nome === classe.nome)) return
+        if (classe.nome === 'Guerriero') {
+          normalizedClasses.push({ ...classe, livello: 10 })
+          if (classe.livello !== 10) changed = true
+        } else if (classe.nome === 'Stregone') {
+          normalizedClasses.push({ ...classe, livello: 3 })
+          if (classe.livello !== 3) changed = true
+        } else {
+          normalizedClasses.push(classe)
+        }
+      })
+      if (normalizedClasses.length !== state.info.classi.length) changed = true
+      state.info.classi = normalizedClasses
+    }
+  }
+
+  if (state.combat?.hitDice) {
+    const normalizedHitDice = []
+    state.combat.hitDice.forEach((die) => {
+      const classe = die.classe === 'Guerriero' ? 'Guerriero' : die.classe
+      if (normalizedHitDice.some((entry) => entry.classe === classe)) return
+
+      if (classe === 'Guerriero') {
+        normalizedHitDice.push({ ...die, dado: 'd10', classe: 'Guerriero', totale: 10 })
+        if (die.dado !== 'd10' || die.totale !== 10) changed = true
+      } else if (classe === 'Stregone') {
+        normalizedHitDice.push({ ...die, dado: 'd6', classe: 'Stregone', totale: 3 })
+        if (die.dado !== 'd6' || die.totale !== 3) changed = true
+      } else {
+        normalizedHitDice.push(die)
+      }
+    })
+
+    if (normalizedHitDice.length !== state.combat.hitDice.length) changed = true
+    state.combat.hitDice = normalizedHitDice
+  }
+
+  if (state.featureGroups) {
+    const superiority = (state.featureGroups.guerriero || []).find((item) =>
+      String(item.nome || '').toLowerCase().includes('dadi superiorità')
+    )
+    if (superiority && superiority.usiMax !== 5) {
+      changed = true
+      superiority.usiMax = 5
+    }
+
+    const placeholders = [
+      ['Nuova Manovra 1', 'Placeholder — modifica questa manovra.'],
+      ['Nuova Manovra 2', 'Placeholder — modifica questa manovra.'],
+      ['Nuova Manovra 3', 'Placeholder — modifica questa manovra.']
+    ]
+    let talentItems = state.featureGroups.talenti || []
+    const seenPlaceholderNames = new Set()
+    talentItems = talentItems.filter((item) => {
+      if (!/^Nuova Manovra [123]$/.test(item.nome || '')) return true
+      if (seenPlaceholderNames.has(item.nome)) {
+        changed = true
+        return false
+      }
+      seenPlaceholderNames.add(item.nome)
+      return true
+    })
+    placeholders.forEach(([nome, descrizione]) => {
+      if (!talentItems.some((item) => item.nome === nome)) {
+        changed = true
+        talentItems.unshift({
+          id: `feat-${nome.toLowerCase().replaceAll(' ', '-')}-${Date.now()}`,
+          nome,
+          descrizione,
+          usiMax: 0,
+          usiSpesi: 0
+        })
+      }
+    })
+    state.featureGroups.talenti = talentItems
+  }
+
+  return changed
+}
+
 function isMissingEquipmentTable(error) {
   return error?.code === '42P01' || error?.code === 'PGRST205'
 }
@@ -250,6 +338,11 @@ export async function loadCharacterData(characterId) {
 
   base.note = (notes || []).map((n) => n.testo)
   base.equipmentStorageReady = !equipmentErr
+  const needsNormalization = normalizeFighterProgression(base)
+  if (needsNormalization) {
+    await saveCharacterData(characterId, base)
+  }
+
   base.equipment = (equipment || []).map((item) => ({
     id: item.id,
     nome: item.nome,

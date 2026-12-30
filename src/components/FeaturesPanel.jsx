@@ -14,7 +14,9 @@ function FeatureItem({ item, onUpdate, onRemove, embeddedManeuvers = [] }) {
   const hasTracker = Number(item.usiMax) > 0
   const isSuperiorityFeature = item.nome.toLowerCase().includes('dadi superiorità')
   const description = isSuperiorityFeature
-    ? item.descrizione.replace(/manovre conosciute:[^.]*\.\s*/i, '')
+    ? item.descrizione
+      .replace(/manovre conosciute:[\s\S]*?si ricaricano/i, 'Si ricaricano')
+      .replace(/^\s*si ricaricano/i, 'Si ricaricano')
     : item.descrizione
 
   return (
@@ -184,7 +186,7 @@ export default function FeaturesPanel() {
           />
           <Divider className="features-divider" />
           <FeatureGroup
-            title={`Guerriero 8 · Maestro di Battaglia — CD Manovre ${cdManovre}`}
+            title={`Guerriero 10 · Maestro di Battaglia — CD Manovre ${cdManovre}`}
             items={featureGroups.guerriero || []}
             setItems={(items) => updateGroup('guerriero', items)}
             embeddedManeuversFor={maneuversFor}
