@@ -21,10 +21,10 @@ const initialCharacter = {
     immagine: '/kurotsume.jpeg',
     razza: 'Shadar-Kai (Morte)',
     classi: [
-      { nome: 'Guerriero', sottoclasse: 'Maestro di Battaglia', livello: 10 },
+      { nome: 'Guerriero', sottoclasse: 'Maestro di Battaglia', livello: 9 },
       { nome: 'Stregone', sottoclasse: 'Ombra', livello: 3 }
     ],
-    livelloTotale: 13,
+    livelloTotale: 12,
     allineamento: 'Neutrale',
     eta: 27,
     taglia: 'Media',
@@ -80,7 +80,7 @@ const initialCharacter = {
     hpCurrent: 134,
     hpTemp: 0,
     hitDice: [
-      { id: 'hd-guerriero', dado: 'd10', classe: 'Guerriero', totale: 10, usati: 0 },
+      { id: 'hd-guerriero', dado: 'd10', classe: 'Guerriero', totale: 9, usati: 0 },
       { id: 'hd-stregone', dado: 'd6', classe: 'Stregone', totale: 3, usati: 0 }
     ]
   },
@@ -158,7 +158,7 @@ const initialCharacter = {
       {
         id: id('feat'),
         nome: 'Recuperare Energie',
-        descrizione: 'Azione bonus: recuperi 1d10 + livello da guerriero (10) Punti Ferita. Si ricarica con un riposo breve o lungo.',
+        descrizione: 'Azione bonus: recuperi 1d10 + livello da guerriero (9) Punti Ferita. Si ricarica con un riposo breve o lungo.',
         usiMax: 1,
         usiSpesi: 0
       },
