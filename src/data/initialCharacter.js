@@ -105,6 +105,36 @@ const initialCharacter = {
       dadoDanno: '1d4',
       tipoDanno: 'Perforante',
       proprieta: ['Leggera', 'Finesse', 'Da lancio (6/18 m)']
+    },
+    {
+      id: id('atk'),
+      nome: 'Kunai',
+      abilita: 'des',
+      bonusMagico: 0,
+      bonusDannoExtra: 0,
+      dadoDanno: '1d4',
+      tipoDanno: 'Perforante',
+      proprieta: ['Leggero', 'Finesse', 'Da lancio (6/18 m)', 'Lanciabile']
+    },
+    {
+      id: id('atk'),
+      nome: 'Triboli',
+      abilita: 'des',
+      bonusMagico: 0,
+      bonusDannoExtra: 0,
+      dadoDanno: '1d4',
+      tipoDanno: 'Perforante',
+      proprieta: ['Area: quadrato o porzione di terreno da 3 m', 'Gittata: 6 m', 'Spargi sul terreno', 'Rende il passaggio difficile']
+    },
+    {
+      id: id('atk'),
+      nome: 'Sfere cilindriche',
+      abilita: 'des',
+      bonusMagico: 0,
+      bonusDannoExtra: 0,
+      dadoDanno: '1d6',
+      tipoDanno: 'Effetto da definire',
+      proprieta: ['Area: cilindro con raggio 1,5 m e altezza 3 m', 'Gittata: 18 m', 'Effetto da definire']
     }
   ],
 
