@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Box, IconButton, Button, LinearProgress, Typography, TextField } from '@mui/material'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
+import DragIndicatorIcon from '@mui/icons-material/DragIndicator'
 import AddIcon from '@mui/icons-material/Add'
 import { useCharacter, useCharacterDispatch, useField } from '../context/CharacterContext'
 import useDerived from '../hooks/useDerived'
@@ -16,6 +17,38 @@ export default function Inventory({ embedded = false }) {
   const [nuovo, setNuovo] = useState({ nome: '', peso: '', quantita: 1 })
   const [ancestorOpen, setAncestorOpen] = useState(false)
   const [currency, setCurrency] = useField(['currency'])
+  const [draggedId, setDraggedId] = useState(null)
+  const [dragOverId, setDragOverId] = useState(null)
+  const inventoryOrderKey = 'kurotsume-inventory-order'
+
+  const [localInventory, setLocalInventory] = useState(() => {
+    let savedOrder = []
+    try {
+      savedOrder = JSON.parse(localStorage.getItem(inventoryOrderKey) || '[]')
+    } catch {
+      savedOrder = []
+    }
+    const byName = new Map((c.inventory || []).map((item) => [item.nome.trim(), item]))
+    const ordered = savedOrder
+      .map((name) => byName.get(name))
+      .filter(Boolean)
+    const orderedNames = new Set(ordered.map((item) => item.nome.trim()))
+    return [...ordered, ...(c.inventory || []).filter((item) => !orderedNames.has(item.nome.trim()))]
+  })
+
+  const moveInventoryItem = (fromId, toId) => {
+    if (!fromId || fromId === toId) return
+    setLocalInventory((previous) => {
+      const fromIndex = previous.findIndex((item) => item.id === fromId)
+      const toIndex = previous.findIndex((item) => item.id === toId)
+      if (fromIndex < 0 || toIndex < 0) return previous
+      const next = previous.slice()
+      const [moved] = next.splice(fromIndex, 1)
+      next.splice(toIndex, 0, moved)
+      localStorage.setItem(inventoryOrderKey, JSON.stringify(next.map((item) => item.nome.trim())))
+      return next
+    })
+  }
 
   const updateCurrency = (key, value) => {
     setCurrency({ ...currency, [key]: Math.max(0, Number(value) || 0) })
@@ -27,21 +60,32 @@ export default function Inventory({ embedded = false }) {
   const updateItem = (id, field, value) => {
     const next = c.inventory.map((it) => (it.id === id ? { ...it, [field]: value } : it))
     dispatch({ type: 'SET_PATH', path: ['inventory'], value: next })
+    setLocalInventory((previous) => previous.map((item) => item.id === id ? { ...item, [field]: value } : item))
   }
 
-  const removeItem = (id) => dispatch({ type: 'REMOVE_INVENTORY_ITEM', id })
+  const removeItem = (id) => {
+    dispatch({ type: 'REMOVE_INVENTORY_ITEM', id })
+    setLocalInventory((previous) => {
+      const next = previous.filter((item) => item.id !== id)
+      localStorage.setItem(inventoryOrderKey, JSON.stringify(next.map((item) => item.nome.trim())))
+      return next
+    })
+  }
 
   const addItem = () => {
     if (!nuovo.nome.trim()) return
-    dispatch({
-      type: 'ADD_INVENTORY_ITEM',
-      item: {
-        id: newId('item'),
-        nome: nuovo.nome.trim(),
-        descrizione: '',
-        peso: Number(nuovo.peso) || 0,
-        quantita: Number(nuovo.quantita) || 1
-      }
+    const item = {
+      id: newId('item'),
+      nome: nuovo.nome.trim(),
+      descrizione: '',
+      peso: Number(nuovo.peso) || 0,
+      quantita: Number(nuovo.quantita) || 1
+    }
+    dispatch({ type: 'ADD_INVENTORY_ITEM', item })
+    setLocalInventory((previous) => {
+      const next = [...previous, item]
+      localStorage.setItem(inventoryOrderKey, JSON.stringify(next.map((entry) => entry.nome.trim())))
+      return next
     })
     setNuovo({ nome: '', peso: '', quantita: 1 })
   }
@@ -76,8 +120,47 @@ export default function Inventory({ embedded = false }) {
           <span />
         </Box>
         <Box className="inventory-list__items">
-          {c.inventory.map((item) => (
-            <Box key={item.id} className="inventory-item">
+          {localInventory.map((item) => (
+            <Box
+              key={item.id}
+              className={`inventory-item${dragOverId === item.id ? ' inventory-item--drag-over' : ''}`}
+              draggable
+              onDragStart={(event) => {
+                setDraggedId(item.id)
+                event.dataTransfer.effectAllowed = 'move'
+                event.dataTransfer.setData('text/plain', item.id)
+              }}
+              onDragEnd={() => {
+                setDraggedId(null)
+                setDragOverId(null)
+              }}
+              onDragOver={(event) => {
+                event.preventDefault()
+                event.dataTransfer.dropEffect = 'move'
+                setDragOverId(item.id)
+              }}
+              onDrop={(event) => {
+                event.preventDefault()
+                const fromId = draggedId || event.dataTransfer.getData('text/plain')
+                moveInventoryItem(fromId, item.id)
+                setDraggedId(null)
+                setDragOverId(null)
+              }}
+            >
+              <DragIndicatorIcon
+                className="inventory-item__drag"
+                aria-label="Trascina per cambiare ordine"
+                draggable
+                onDragStart={(event) => {
+                  setDraggedId(item.id)
+                  event.dataTransfer.effectAllowed = 'move'
+                  event.dataTransfer.setData('text/plain', item.id)
+                }}
+                onDragEnd={() => {
+                  setDraggedId(null)
+                  setDragOverId(null)
+                }}
+              />
               <Box className="inventory-list__row">
                 {item.nome.trim().toLowerCase() === 'corno antenati' ? (
                   <Button
