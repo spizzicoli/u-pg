@@ -1,6 +1,7 @@
 import React from 'react'
 import { Box, Typography, Divider, IconButton, Button } from '@mui/material'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
+import DragIndicatorIcon from '@mui/icons-material/DragIndicator'
 import AddIcon from '@mui/icons-material/Add'
 import { useField } from '../context/CharacterContext'
 import useDerived from '../hooks/useDerived'
@@ -10,7 +11,7 @@ import UsageTracker from './UsageTracker'
 import SectionCard from './SectionCard'
 import { isPassiveFeature } from '../utils/features'
 
-function FeatureItem({ item, onUpdate, onRemove, embeddedManeuvers = [] }) {
+function FeatureItem({ item, onUpdate, onRemove, embeddedManeuvers = [], onDragStart, onDragEnd, onDragOver, onDrop, draggable = true, isDragOver = false }) {
   const hasTracker = Number(item.usiMax) > 0
   const isSuperiorityFeature = item.nome.toLowerCase().includes('dadi superiorità')
   const description = isSuperiorityFeature
@@ -20,8 +21,20 @@ function FeatureItem({ item, onUpdate, onRemove, embeddedManeuvers = [] }) {
     : item.descrizione
 
   return (
-    <Box className="feature-row">
+    <Box
+      className={`feature-row${isDragOver ? ' feature-row--drag-over' : ''}`}
+      draggable={draggable}
+      onDragStart={onDragStart}
+      onDragEnd={onDragEnd}
+      onDragOver={onDragOver}
+      onDrop={onDrop}
+    >
       <Box className="feature-row__head">
+        <DragIndicatorIcon
+          className="feature-row__drag"
+          fontSize="small"
+          aria-label="Trascina per cambiare ordine"
+        />
         <Typography className="feature-row__name" component="div">
           <EditableField
             value={item.nome}
@@ -102,6 +115,16 @@ function FeatureItem({ item, onUpdate, onRemove, embeddedManeuvers = [] }) {
 }
 
 function FeatureGroup({ title, items, setItems, embeddedManeuversFor = () => [] }) {
+  const [draggedIndex, setDraggedIndex] = React.useState(null)
+  const [dragOverIndex, setDragOverIndex] = React.useState(null)
+
+  const moveItem = (fromIndex, toIndex) => {
+    if (fromIndex === toIndex) return
+    const copy = items.slice()
+    const [moved] = copy.splice(fromIndex, 1)
+    copy.splice(toIndex, 0, moved)
+    setItems(copy)
+  }
 
   const updateItem = (index, next) => {
     const copy = items.slice()
@@ -128,6 +151,28 @@ function FeatureGroup({ title, items, setItems, embeddedManeuversFor = () => [] 
           onUpdate={(next) => updateItem(index, next)}
           onRemove={() => removeItem(index)}
           embeddedManeuvers={embeddedManeuversFor(item)}
+          onDragStart={(event) => {
+            setDraggedIndex(index)
+            event.dataTransfer.effectAllowed = 'move'
+            event.dataTransfer.setData('text/plain', String(index))
+          }}
+          onDragEnd={() => {
+            setDraggedIndex(null)
+            setDragOverIndex(null)
+          }}
+          onDragOver={(event) => {
+            event.preventDefault()
+            event.dataTransfer.dropEffect = 'move'
+            setDragOverIndex(index)
+          }}
+          onDrop={(event) => {
+            event.preventDefault()
+            const fromIndex = draggedIndex ?? Number(event.dataTransfer.getData('text/plain'))
+            moveItem(fromIndex, index)
+            setDraggedIndex(null)
+            setDragOverIndex(null)
+          }}
+          isDragOver={dragOverIndex === index && draggedIndex !== index}
         />
         ))}
       <Button
