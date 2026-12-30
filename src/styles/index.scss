@@ -1406,8 +1406,37 @@ body {
 }
 
 @media (min-width: 700px) {
-  .attacks-panel__list {
+  .attacks-panel__regular {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .attacks-panel__special {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+.attacks-panel__regular,
+.attacks-panel__special {
+  display: grid;
+  gap: 8px;
+}
+
+.attacks-panel__regular {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.attacks-panel__special {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 699px) {
+  .attacks-panel__regular,
+  .attacks-panel__special {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
